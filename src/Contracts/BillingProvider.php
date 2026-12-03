@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Contracts;
+namespace Bliptrace\Core\Contracts;
 
 /**
  * Pluggable billing backend (spec §12–13). Entitlement is a one-time, permanent

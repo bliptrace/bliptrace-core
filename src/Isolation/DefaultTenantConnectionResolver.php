@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Isolation;
+namespace Bliptrace\Core\Isolation;
 
-use G8Scope\Core\Contracts\TenantConnectionResolver;
-use G8Scope\Core\Models\Entitlement;
+use Bliptrace\Core\Contracts\TenantConnectionResolver;
+use Bliptrace\Core\Models\Entitlement;
 
 /**
  * Default isolation resolver (spec §10, §18). Returns the account entitlement's

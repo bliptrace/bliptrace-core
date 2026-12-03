@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Fingerprinting;
+namespace Bliptrace\Core\Fingerprinting;
 
-use G8Scope\Core\Contracts\Normalizer;
-use G8Scope\Core\Fingerprinting\Normalizers\GenericNormalizer;
+use Bliptrace\Core\Contracts\Normalizer;
+use Bliptrace\Core\Fingerprinting\Normalizers\GenericNormalizer;
 
 /** Selects a Normalizer by runtime name, falling back to the generic one. */
 class NormalizerRegistry

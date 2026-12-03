@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-`g8scope/core` is the **Laravel domain package** for g8scope (Developers Hub Sdn Bhd). It holds **all**
+`bliptrace/core` is the **Laravel domain package** for Bliptrace (Developers Hub Sdn Bhd). It holds **all**
 Laravel-side domain logic so it is single-sourced: `bliptrace-app` (web dashboard) depends on it, and
 `bliptrace-mcp`'s gated writes delegate to the web app, which runs them through this package. That is
 what stops the dashboard and the MCP from drifting (spec §5, §18).
@@ -18,7 +18,7 @@ in `docs/architecture.md`.
 
 **Implemented (MVP + P2 + P3).** Enums, `HasDualKey`, 12 models + migrations, and concrete drivers
 for every seam: Fingerprinter + Normalizer registry (php/js/python/go), Scrubber (pii-protection),
-IssueStore (PG upsert/regression), Postgres occurrence store/writer (monthly partitions + `g8scope:occurrences:maintain` retention), ChannelNotifier + channels,
+IssueStore (PG upsert/regression), Postgres occurrence store/writer (monthly partitions + `bliptrace:occurrences:maintain` retention), ChannelNotifier + channels,
 AlertDispatcher (new-issue/regression + smart grouping), Project Observer, audit (owen-it),
 EntitlementGate, EndpointResolver + SwitchEndpoint, InviteMember, g8desk SupportProvider +
 RequestSupport, ReportGenerator (csv/pdf) + GenerateReport, incidents + MTTR, SLO/anomaly strategies,
@@ -47,11 +47,11 @@ suite runs core migrations on SQLite `:memory:`.
 - **Enums** carry `label()` / `color()`. Every enum case must return non-empty strings (enforced by a
   test) — keep it that way when adding cases.
 - **Driver-based seams everywhere** with an array/stub driver for tests. Each contract is bound via
-  `config/g8scope.php` `drivers`.
+  `config/bliptrace.php` `drivers`.
 - **PII scrub before anything is stored, returned, or sent to g8desk** — the `Scrubber` runs first
   (`cleaniquecoders/pii-protection` in the app binding).
 - **Pest** for tests; British spelling; lowercase `g8` prefix; `declare(strict_types=1)` in every file.
-- Namespace `G8Scope\Core\`; package name `g8scope/core`.
+- Namespace `Bliptrace\Core\`; package name `bliptrace/core`.
 
 ## The contracts (driver seams) — what each owns
 

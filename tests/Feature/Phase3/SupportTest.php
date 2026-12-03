@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Actions\RequestSupport;
-use G8Scope\Core\Models\Account;
+use Bliptrace\Core\Actions\RequestSupport;
+use Bliptrace\Core\Models\Account;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 
 uses(RefreshDatabase::class);
 
 it('scrubs context, creates a g8desk ticket, and stores the SupportLink', function (): void {
-    config()->set('g8scope.g8desk', ['base_url' => 'https://desk.test', 'token' => 't']);
+    config()->set('bliptrace.g8desk', ['base_url' => 'https://desk.test', 'token' => 't']);
     Http::fake(['desk.test/*' => Http::response(['reference' => 'DESK-2026-00042'], 201)]);
 
     $account = Account::create(['name' => 'DevHub']);

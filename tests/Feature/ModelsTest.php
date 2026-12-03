@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Enums\IssueStatus;
-use G8Scope\Core\Enums\Level;
-use G8Scope\Core\Enums\ProjectRole;
-use G8Scope\Core\Models\Account;
-use G8Scope\Core\Models\Entitlement;
-use G8Scope\Core\Models\IngestKey;
-use G8Scope\Core\Models\Issue;
-use G8Scope\Core\Models\Membership;
-use G8Scope\Core\Models\Project;
+use Bliptrace\Core\Enums\IssueStatus;
+use Bliptrace\Core\Enums\Level;
+use Bliptrace\Core\Enums\ProjectRole;
+use Bliptrace\Core\Models\Account;
+use Bliptrace\Core\Models\Entitlement;
+use Bliptrace\Core\Models\IngestKey;
+use Bliptrace\Core\Models\Issue;
+use Bliptrace\Core\Models\Membership;
+use Bliptrace\Core\Models\Project;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;

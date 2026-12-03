@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Models\Account;
-use G8Scope\Core\Models\Project;
+use Bliptrace\Core\Models\Account;
+use Bliptrace\Core\Models\Project;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;

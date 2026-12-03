@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Contracts\TenantConnectionResolver;
-use G8Scope\Core\Models\Account;
+use Bliptrace\Core\Contracts\TenantConnectionResolver;
+use Bliptrace\Core\Models\Account;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);

@@ -1,6 +1,6 @@
-# g8scope/core
+# bliptrace/core
 
-The **domain layer** for [g8scope](https://g8suite.com) — the central, runtime-agnostic
+The **domain layer** for [Bliptrace](https://g8suite.com) — the central, runtime-agnostic
 error-capture platform by Developers Hub Sdn Bhd. A Laravel composer package.
 
 > `bliptrace-app` (the web dashboard) depends on this package. The `bliptrace-mcp` server delegates its
@@ -20,8 +20,8 @@ feature work (tracked as issues).
 ## Install
 
 ```bash
-composer require g8scope/core
-php artisan vendor:publish --tag="g8scope-config"
+composer require bliptrace/core
+php artisan vendor:publish --tag="bliptrace-config"
 ```
 
 ## What's inside
@@ -33,7 +33,7 @@ php artisan vendor:publish --tag="g8scope-config"
 | Contracts (driver seams) | `Fingerprinter`, `Normalizer`, `Scrubber`, `IssueStore`, `OccurrenceStore`, `EndpointResolver`, `EntitlementGate`, `SupportProvider`, `ReportGenerator`, `Notifier` |
 
 Each contract is bound to a concrete driver by the app (array/stub driver in tests) — see
-`config/g8scope.php`.
+`config/bliptrace.php`.
 
 ## Testing
 
@@ -51,4 +51,4 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-_Developers Hub Sdn Bhd · devhub.my · g8scope/core_
+_Developers Hub Sdn Bhd · devhub.my · bliptrace/core_

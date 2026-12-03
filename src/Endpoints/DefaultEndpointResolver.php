@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Endpoints;
+namespace Bliptrace\Core\Endpoints;
 
-use G8Scope\Core\Contracts\EndpointResolver;
-use G8Scope\Core\Enums\EndpointType;
-use G8Scope\Core\Models\Project;
+use Bliptrace\Core\Contracts\EndpointResolver;
+use Bliptrace\Core\Enums\EndpointType;
+use Bliptrace\Core\Models\Project;
 
 /**
  * Resolves the endpoint URL a project uses for a given kind (api|mcp): the bound
@@ -25,6 +25,6 @@ class DefaultEndpointResolver implements EndpointResolver
             return $endpoint->url;
         }
 
-        return (string) config("g8scope.endpoints.{$kind}");
+        return (string) config("bliptrace.endpoints.{$kind}");
     }
 }

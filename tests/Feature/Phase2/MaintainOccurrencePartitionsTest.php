@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
+use Bliptrace\Core\Actions\MaintainOccurrencePartitions;
+use Bliptrace\Core\Models\Account;
 use Carbon\CarbonImmutable;
-use G8Scope\Core\Actions\MaintainOccurrencePartitions;
-use G8Scope\Core\Models\Account;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -40,7 +40,7 @@ it('migrates a partitioned table with the current + next two months and a defaul
 });
 
 it('keeps two months ahead across a rollover and drops partitions past retention', function (): void {
-    config(['g8scope.occurrences.retention_days' => 30]);
+    config(['bliptrace.occurrences.retention_days' => 30]);
     $later = CarbonImmutable::now('UTC')->startOfMonth()->addMonths(3)->addDays(14); // mid-month, 3 months on
     $current = $later->startOfMonth();
 
@@ -97,7 +97,7 @@ it('deletes expired rows from the default partition', function (): void {
 });
 
 it('never retains less than the longest granted entitlement retention', function (): void {
-    config(['g8scope.occurrences.retention_days' => 14]);
+    config(['bliptrace.occurrences.retention_days' => 14]);
     Account::create(['name' => 'Big'])->entitlement()->updateOrCreate([], ['retention_days' => 90, 'granted_at' => now()]);
     Account::create(['name' => 'Pending'])->entitlement()->updateOrCreate([], ['retention_days' => 365]);
 
@@ -105,7 +105,7 @@ it('never retains less than the longest granted entitlement retention', function
 });
 
 it('ignores ungranted entitlements when computing the global retention', function (): void {
-    config(['g8scope.occurrences.retention_days' => 14]);
+    config(['bliptrace.occurrences.retention_days' => 14]);
     Account::create(['name' => 'Pending'])->entitlement()->updateOrCreate([], ['retention_days' => 365]);
 
     expect(app(MaintainOccurrencePartitions::class)->retentionDays())->toBe(14);
@@ -128,7 +128,7 @@ it('moves default-partition rows by UTC month even when the session time zone is
 });
 
 it('expires default-partition rows by the UTC cutoff when the session time zone is not UTC', function (): void {
-    config(['g8scope.occurrences.retention_days' => 30]);
+    config(['bliptrace.occurrences.retention_days' => 30]);
     DB::statement("SET TIME ZONE 'Asia/Kuala_Lumpur'");
     $now = CarbonImmutable::now('UTC')->startOfMonth()->addMonths(9); // beyond the created partitions: rows sit in default
     $cutoff = $now->subDays(30);
@@ -143,7 +143,7 @@ it('expires default-partition rows by the UTC cutoff when the session time zone 
 });
 
 it('deletes a shared-tier project\'s old rows while a 365-day project in the same partition keeps them', function (): void {
-    config(['g8scope.occurrences.retention_days' => 14]);
+    config(['bliptrace.occurrences.retention_days' => 14]);
     $shared = Account::create(['name' => 'Shared'])->projects()->create(['name' => 'S']);
     $paidAccount = Account::create(['name' => 'Paid']);
     $paidAccount->entitlement()->updateOrCreate([], ['retention_days' => 365, 'granted_at' => now()]);
@@ -165,7 +165,7 @@ it('deletes a shared-tier project\'s old rows while a 365-day project in the sam
 });
 
 it('does not extend a project\'s retention for an ungranted entitlement', function (): void {
-    config(['g8scope.occurrences.retention_days' => 14]);
+    config(['bliptrace.occurrences.retention_days' => 14]);
     $account = Account::create(['name' => 'Pending']);
     $account->entitlement()->updateOrCreate([], ['retention_days' => 365]);
     $project = $account->projects()->create(['name' => 'P']);
@@ -176,7 +176,7 @@ it('does not extend a project\'s retention for an ungranted entitlement', functi
 });
 
 it('deletes past-retention rows in batches', function (): void {
-    config(['g8scope.occurrences.retention_days' => 14]);
+    config(['bliptrace.occurrences.retention_days' => 14]);
     $project = Account::create(['name' => 'Shared'])->projects()->create(['name' => 'S']);
     $at = now()->subDays(30)->toIso8601String();
     DB::statement(
@@ -191,7 +191,7 @@ it('deletes past-retention rows in batches', function (): void {
 });
 
 it('changes nothing on --dry-run', function (): void {
-    config(['g8scope.occurrences.retention_days' => 14]);
+    config(['bliptrace.occurrences.retention_days' => 14]);
     $project = Account::create(['name' => 'Shared'])->projects()->create(['name' => 'S']);
     occurrenceAt(now()->subDays(30)->toIso8601String(), $project->id);
     $later = CarbonImmutable::now('UTC')->addMonths(6);
@@ -206,17 +206,17 @@ it('changes nothing on --dry-run', function (): void {
         ->and(partitions())->toBe($before)
         ->and(DB::table('occurrences')->count())->toBe(1);
 
-    $this->artisan('g8scope:occurrences:maintain', ['--dry-run' => true])
+    $this->artisan('bliptrace:occurrences:maintain', ['--dry-run' => true])
         ->expectsOutputToContain('Dry run')
         ->assertSuccessful();
     expect(DB::table('occurrences')->count())->toBe(1);
 });
 
 it('runs via the artisan command and is scheduled daily', function (): void {
-    $this->artisan('g8scope:occurrences:maintain')->assertSuccessful();
+    $this->artisan('bliptrace:occurrences:maintain')->assertSuccessful();
 
     $events = collect(app(Schedule::class)->events())
-        ->filter(fn ($e) => str_contains($e->command, 'g8scope:occurrences:maintain'));
+        ->filter(fn ($e) => str_contains($e->command, 'bliptrace:occurrences:maintain'));
 
     expect($events)->toHaveCount(1)->and($events->first()->expression)->toBe('0 0 * * *');
 });

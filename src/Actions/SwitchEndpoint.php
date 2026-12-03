@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Contracts\EntitlementGate;
-use G8Scope\Core\Enums\EndpointType;
-use G8Scope\Core\Exceptions\EntitlementDeniedException;
-use G8Scope\Core\Models\Endpoint;
-use G8Scope\Core\Models\Project;
+use Bliptrace\Core\Contracts\EntitlementGate;
+use Bliptrace\Core\Enums\EndpointType;
+use Bliptrace\Core\Exceptions\EntitlementDeniedException;
+use Bliptrace\Core\Models\Endpoint;
+use Bliptrace\Core\Models\Project;
 
 /**
  * Switch a project's api|mcp endpoint to a dedicated instance (spec §13.3): gate →

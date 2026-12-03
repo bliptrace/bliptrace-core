@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Actions\InviteMember;
-use G8Scope\Core\Actions\SwitchEndpoint;
-use G8Scope\Core\Contracts\EndpointResolver;
-use G8Scope\Core\Contracts\EntitlementGate;
-use G8Scope\Core\Enums\ProjectRole;
-use G8Scope\Core\Exceptions\EntitlementDeniedException;
-use G8Scope\Core\Exceptions\SeatLimitException;
-use G8Scope\Core\Models\Account;
+use Bliptrace\Core\Actions\InviteMember;
+use Bliptrace\Core\Actions\SwitchEndpoint;
+use Bliptrace\Core\Contracts\EndpointResolver;
+use Bliptrace\Core\Contracts\EntitlementGate;
+use Bliptrace\Core\Enums\ProjectRole;
+use Bliptrace\Core\Exceptions\EntitlementDeniedException;
+use Bliptrace\Core\Exceptions\SeatLimitException;
+use Bliptrace\Core\Models\Account;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -64,7 +64,7 @@ it('switches a project to a dedicated endpoint only when entitled', function ():
     $project = $account->projects()->create(['name' => 'P']);
     $resolver = app(EndpointResolver::class);
 
-    expect($resolver->resolve($project->id, 'api'))->toBe(config('g8scope.endpoints.api'));
+    expect($resolver->resolve($project->id, 'api'))->toBe(config('bliptrace.endpoints.api'));
 
     app(SwitchEndpoint::class)($project, 'api', 'https://dedicated.example/ingest');
     expect($resolver->resolve($project->fresh()->id, 'api'))->toBe('https://dedicated.example/ingest');

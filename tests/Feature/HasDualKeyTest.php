@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Concerns\HasDualKey;
+use Bliptrace\Core\Concerns\HasDualKey;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Schema;
 

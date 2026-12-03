@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Metrics;
+namespace Bliptrace\Core\Metrics;
 
-use G8Scope\Core\Contracts\MetricStore;
-use G8Scope\Core\Models\MetricPoint;
+use Bliptrace\Core\Contracts\MetricStore;
+use Bliptrace\Core\Models\MetricPoint;
 
 /**
  * Eloquent/Postgres MetricStore driver (spec §8, §18) — the production driver

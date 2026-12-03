@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Fingerprinting\Normalizers;
+namespace Bliptrace\Core\Fingerprinting\Normalizers;
 
-use G8Scope\Core\Contracts\Normalizer;
+use Bliptrace\Core\Contracts\Normalizer;
 
 /** Fallback normaliser for runtimes without a dedicated one. */
 class GenericNormalizer implements Normalizer

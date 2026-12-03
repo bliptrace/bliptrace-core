@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
+use Bliptrace\Core\Models\Entitlement;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
-use G8Scope\Core\Models\Entitlement;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Occurrence retention + partition upkeep (run daily by g8scope:occurrences:maintain).
+ * Occurrence retention + partition upkeep (run daily by bliptrace:occurrences:maintain).
  *  - Creates the current + next two monthly partitions (Postgres only).
  *  - Drops partitions whose whole range is older than the GLOBAL cutoff: the longest
  *    retention any account is actually granted, so a partition drop never takes data a
@@ -98,7 +98,7 @@ class MaintainOccurrencePartitions
 
             $end = CarbonImmutable::create((int) $m[1], (int) $m[2], 1, 0, 0, 0, 'UTC')->addMonth();
             if ($end->lessThanOrEqualTo($cutoff)) {
-                Log::info('g8scope occurrences: dropping expired partition', [
+                Log::info('bliptrace occurrences: dropping expired partition', [
                     'partition' => $name, 'rows' => DB::table($name)->count(), 'dry_run' => $dryRun,
                 ]);
                 if (! $dryRun) {
@@ -151,7 +151,7 @@ class MaintainOccurrencePartitions
             } while ($batch === self::BATCH);
 
             if ($deleted > 0) {
-                Log::info('g8scope occurrences: deleted rows past project retention', [
+                Log::info('bliptrace occurrences: deleted rows past project retention', [
                     'project_id' => $project->id, 'rows' => $deleted, 'retention_days' => $days,
                 ]);
             }
@@ -168,7 +168,7 @@ class MaintainOccurrencePartitions
 
     private function defaultRetentionDays(): int
     {
-        return (int) config('g8scope.occurrences.retention_days', 14);
+        return (int) config('bliptrace.occurrences.retention_days', 14);
     }
 
     /** @return list<string> */

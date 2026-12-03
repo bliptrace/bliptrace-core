@@ -1,8 +1,19 @@
 # Changelog
 
-All notable changes to `g8scope/core` will be documented in this file.
+All notable changes to `bliptrace/core` will be documented in this file.
 
 ## [Unreleased]
+
+## [0.4.0] - 2026-12-03
+
+### Changed (breaking)
+- Renamed from g8scope to Bliptrace: package `bliptrace/core`, namespace `Bliptrace\Core\`, provider
+  `BliptraceCoreServiceProvider`, config file `config/bliptrace.php` (key `bliptrace.*`, publish tag
+  `bliptrace-config`), command `bliptrace:occurrences:maintain`. Requires `bliptrace/contracts` ^1.2.
+- The `G8SCOPE_*` env fallback is removed: only `BLIPTRACE_*` names are read.
+
+### Added
+- `SetIssueStatus` and `AssignIssue` actions (bliptrace-app#126).
 
 ## [0.3.4] - 2026-11-25
 

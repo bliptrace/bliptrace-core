@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Models\Deploy;
-use G8Scope\Core\Models\Project;
+use Bliptrace\Core\Models\Deploy;
+use Bliptrace\Core\Models\Project;
 
 /** Record a deploy marker so a regression can be tied to the release that caused it. */
 class RecordDeploy

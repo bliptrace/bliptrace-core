@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Contracts\OccurrenceStore;
-use G8Scope\Core\Contracts\OccurrenceWriter;
-use G8Scope\Core\Models\Account;
-use G8Scope\Core\Stores\PostgresOccurrenceStore;
+use Bliptrace\Core\Contracts\OccurrenceStore;
+use Bliptrace\Core\Contracts\OccurrenceWriter;
+use Bliptrace\Core\Models\Account;
+use Bliptrace\Core\Stores\PostgresOccurrenceStore;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;

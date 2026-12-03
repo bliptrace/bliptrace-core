@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Contracts\Fingerprinter;
+use Bliptrace\Core\Contracts\Fingerprinter;
 
 beforeEach(function (): void {
     $this->fp = app(Fingerprinter::class);

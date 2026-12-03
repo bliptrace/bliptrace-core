@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Contracts\Scrubber;
-use G8Scope\Core\Contracts\SupportProvider;
-use G8Scope\Core\Models\Issue;
-use G8Scope\Core\Models\SupportLink;
+use Bliptrace\Core\Contracts\Scrubber;
+use Bliptrace\Core\Contracts\SupportProvider;
+use Bliptrace\Core\Models\Issue;
+use Bliptrace\Core\Models\SupportLink;
 
 /**
  * Request support for an issue (spec §15): scrub the issue context, attach it to a

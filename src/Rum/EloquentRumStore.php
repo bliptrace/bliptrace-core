@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Rum;
+namespace Bliptrace\Core\Rum;
 
-use G8Scope\Core\Contracts\RumStore;
-use G8Scope\Core\Models\WebVital;
+use Bliptrace\Core\Contracts\RumStore;
+use Bliptrace\Core\Models\WebVital;
 
 /**
  * Eloquent/Postgres RumStore driver (spec §8, §18) — the production driver

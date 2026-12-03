@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Contracts\Scrubber;
-use G8Scope\Core\Privacy\PiiProtectionScrubber;
+use Bliptrace\Core\Contracts\Scrubber;
+use Bliptrace\Core\Privacy\PiiProtectionScrubber;
 use Illuminate\Support\Facades\Log;
 
 beforeEach(function (): void {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Alerting\Strategies;
+namespace Bliptrace\Core\Alerting\Strategies;
 
-use G8Scope\Core\Contracts\AlertStrategy;
+use Bliptrace\Core\Contracts\AlertStrategy;
 
 /**
  * Dynamic-baseline anomaly detection (spec §7, P3). Fire when the current value is

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// BLIPTRACE_* env names win; the legacy G8SCOPE_* names still work until production switches.
+// Config reads the BLIPTRACE_* env names (the G8SCOPE_* fallback was removed in 0.4.0).
 
 function loadConfigWithEnv(array $env): array
 {
@@ -12,7 +12,7 @@ function loadConfigWithEnv(array $env): array
     }
 
     try {
-        return require __DIR__.'/../../config/g8scope.php';
+        return require __DIR__.'/../../config/bliptrace.php';
     } finally {
         foreach (array_keys($env) as $key) {
             putenv($key);
@@ -21,26 +21,20 @@ function loadConfigWithEnv(array $env): array
     }
 }
 
-it('prefers the BLIPTRACE_* name over the legacy G8SCOPE_* name', function (): void {
+it('reads the BLIPTRACE_* env names', function (): void {
     $config = loadConfigWithEnv([
         'BLIPTRACE_API_URL' => 'https://new.example.test',
-        'G8SCOPE_API_URL' => 'https://old.example.test',
         'BLIPTRACE_OCCURRENCES_RETENTION_DAYS' => '30',
-        'G8SCOPE_OCCURRENCES_RETENTION_DAYS' => '7',
+        'BLIPTRACE_BILLING_DRIVER' => 'stripe',
     ]);
 
     expect($config['endpoints']['api'])->toBe('https://new.example.test')
-        ->and($config['occurrences']['retention_days'])->toBe(30);
+        ->and($config['occurrences']['retention_days'])->toBe(30)
+        ->and($config['drivers']['billing_provider'])->toContain('Stripe');
 });
 
-it('falls back to the legacy G8SCOPE_* name', function (): void {
-    $config = loadConfigWithEnv([
-        'G8SCOPE_API_URL' => 'https://old.example.test',
-        'G8SCOPE_OCCURRENCES_RETENTION_DAYS' => '7',
-        'G8SCOPE_BILLING_DRIVER' => 'stripe',
-    ]);
+it('ignores the removed G8SCOPE_* names', function (): void {
+    $config = loadConfigWithEnv(['G8SCOPE_API_URL' => 'https://old.example.test']);
 
-    expect($config['endpoints']['api'])->toBe('https://old.example.test')
-        ->and($config['occurrences']['retention_days'])->toBe(7)
-        ->and($config['drivers']['billing_provider'])->toContain('Stripe');
+    expect($config['endpoints']['api'])->not->toBe('https://old.example.test');
 });

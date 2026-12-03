@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Stores;
+namespace Bliptrace\Core\Stores;
 
-use G8Scope\Core\Contracts\OccurrenceStore;
-use G8Scope\Core\Contracts\OccurrenceWriter;
+use Bliptrace\Core\Contracts\OccurrenceStore;
+use Bliptrace\Core\Contracts\OccurrenceWriter;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;

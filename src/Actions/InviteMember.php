@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Contracts\EntitlementGate;
-use G8Scope\Core\Enums\ProjectRole;
-use G8Scope\Core\Exceptions\SeatLimitException;
-use G8Scope\Core\Models\Membership;
-use G8Scope\Core\Models\Project;
+use Bliptrace\Core\Contracts\EntitlementGate;
+use Bliptrace\Core\Enums\ProjectRole;
+use Bliptrace\Core\Exceptions\SeatLimitException;
+use Bliptrace\Core\Models\Membership;
+use Bliptrace\Core\Models\Project;
 
 /**
  * Invite a user to a project (spec §6, §18). A brand-new user (not yet a member of

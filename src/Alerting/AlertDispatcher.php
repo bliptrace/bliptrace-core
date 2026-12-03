@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Alerting;
+namespace Bliptrace\Core\Alerting;
 
-use G8Scope\Core\Contracts\Notifier;
-use G8Scope\Core\Events\AlertDispatched;
-use G8Scope\Core\Models\Issue;
+use Bliptrace\Core\Contracts\Notifier;
+use Bliptrace\Core\Events\AlertDispatched;
+use Bliptrace\Core\Models\Issue;
 
 /**
  * Decides when to alert (spec §7). Smart grouping is structural: a rule with no

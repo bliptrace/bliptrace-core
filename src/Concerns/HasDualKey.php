@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Concerns;
+namespace Bliptrace\Core\Concerns;
 
 use CleaniqueCoders\Traitify\Concerns\InteractsWithUuid;
 

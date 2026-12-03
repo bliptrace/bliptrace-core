@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Models;
+namespace Bliptrace\Core\Models;
 
-use G8Scope\Core\Concerns\HasDualKey;
-use G8Scope\Core\Enums\IssueStatus;
-use G8Scope\Core\Enums\Level;
+use Bliptrace\Core\Concerns\HasDualKey;
+use Bliptrace\Core\Enums\IssueStatus;
+use Bliptrace\Core\Enums\Level;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;

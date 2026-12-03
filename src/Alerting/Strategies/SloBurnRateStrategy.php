@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Alerting\Strategies;
+namespace Bliptrace\Core\Alerting\Strategies;
 
-use G8Scope\Core\Contracts\AlertStrategy;
+use Bliptrace\Core\Contracts\AlertStrategy;
 
 /**
  * SLO burn-rate (spec §7, P3). burn = observed_error_rate / error_budget, where

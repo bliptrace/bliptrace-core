@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Contracts\IssueStore;
-use G8Scope\Core\Models\Issue;
+use Bliptrace\Core\Contracts\IssueStore;
+use Bliptrace\Core\Models\Issue;
 
 /** Assign an issue to a user (internal id), or unassign it with null. */
 class AssignIssue

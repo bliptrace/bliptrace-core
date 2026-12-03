@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Models\Entitlement;
+use Bliptrace\Core\Models\Entitlement;
 
 /**
  * Grant a purchased capability to an account (spec §12–13). The entitlement is a

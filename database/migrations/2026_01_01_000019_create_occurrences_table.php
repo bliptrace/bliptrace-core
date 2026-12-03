@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Actions\MaintainOccurrencePartitions;
+use Bliptrace\Core\Actions\MaintainOccurrencePartitions;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Schema;
  * Occurrences — append-only, one issue groups thousands. Shared contract with the Go
  * api (writes) and mcp (reads): core owns this shape, do not diverge without
  * re-pinning them. Postgres: range-partitioned monthly on occurred_at; retention
- * drops whole partitions (g8scope:occurrences:maintain).
+ * drops whole partitions (bliptrace:occurrences:maintain).
  */
 return new class extends Migration
 {

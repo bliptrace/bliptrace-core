@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Contracts;
+namespace Bliptrace\Core\Contracts;
 
-use G8Scope\Core\Enums\ReportType;
+use Bliptrace\Core\Enums\ReportType;
 
 /**
  * Generates a report snapshot from CH + PG (spec §16). pdf / csv drivers.

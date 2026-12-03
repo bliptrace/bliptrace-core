@@ -1,4 +1,4 @@
-# g8scope/core — Architecture
+# bliptrace/core — Architecture
 
 > Derived from the platform specification §5 (web app + core) and §18 (contracts & seams). The
 > platform spec is the source of truth; this is the component-scoped view. The architecture is
@@ -6,14 +6,14 @@
 
 ## Why this package exists
 
-g8scope has two surfaces that mutate domain state: the **web dashboard** (`bliptrace-app`) and the
+Bliptrace has two surfaces that mutate domain state: the **web dashboard** (`bliptrace-app`) and the
 **MCP** (`bliptrace-mcp`, P2 gated writes). If each implemented mutations itself, they would drift —
 different audit, different scrub, different rules. So **all** Laravel-side domain logic lives here,
 once, and both surfaces use it:
 
 ```mermaid
 flowchart LR
-  Web["bliptrace-app (dashboard)"] --> Core["g8scope/core (this)"]
+  Web["bliptrace-app (dashboard)"] --> Core["bliptrace/core (this)"]
   MCP["bliptrace-mcp"] -->|gated writes via web internal API| Web
   Core -. drivers .-> PG[("Postgres")]
 ```
@@ -37,11 +37,11 @@ Single source of truth for mutations + audit + PII scrub.
 | Concern | Store | Direction here |
 |---|---|---|
 | Accounts, projects, members, ingest keys, **issues**, entitlements, alert rules, reports | PostgreSQL | read + write |
-| **Occurrences**, sparklines, counts-over-time | PostgreSQL (`occurrences`, partitioned monthly by `occurred_at`) | read (+ write for app/tests); the Go ingest API writes in production. Retention drops whole partitions daily (`g8scope:occurrences:maintain`) |
+| **Occurrences**, sparklines, counts-over-time | PostgreSQL (`occurrences`, partitioned monthly by `occurred_at`) | read (+ write for app/tests); the Go ingest API writes in production. Retention drops whole partitions daily (`bliptrace:occurrences:maintain`) |
 
 ## Driver binding
 
-`config/g8scope.php` maps each contract to a concrete class. The web app binds production drivers in
+`config/bliptrace.php` maps each contract to a concrete class. The web app binds production drivers in
 its service provider; tests bind array/stub drivers. This is the "driver-based abstractions
 everywhere" rule (spec §17) and what makes the domain testable without real PG/CH.
 
