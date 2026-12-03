@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Apm;
+namespace Bliptrace\Core\Apm;
 
-use G8Scope\Core\Contracts\ApmStore;
-use G8Scope\Core\Models\Transaction;
+use Bliptrace\Core\Contracts\ApmStore;
+use Bliptrace\Core\Models\Transaction;
 
 /**
  * Eloquent/Postgres ApmStore driver (spec §8, §18). Percentiles are computed in

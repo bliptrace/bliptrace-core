@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Contracts\IssueStore;
-use G8Scope\Core\Enums\IssueStatus;
-use G8Scope\Core\Models\Issue;
+use Bliptrace\Core\Contracts\IssueStore;
+use Bliptrace\Core\Enums\IssueStatus;
+use Bliptrace\Core\Models\Issue;
 
 /**
  * Change an issue's lifecycle state (resolve, reopen, acknowledge, mute).

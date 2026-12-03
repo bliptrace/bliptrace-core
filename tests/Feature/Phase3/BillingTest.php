@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Actions\GrantCapability;
-use G8Scope\Core\Billing\StripeBillingProvider;
-use G8Scope\Core\Contracts\EntitlementGate;
-use G8Scope\Core\Models\Account;
-use G8Scope\Core\Models\BillingEvent;
-use G8Scope\Core\Models\Entitlement;
+use Bliptrace\Core\Actions\GrantCapability;
+use Bliptrace\Core\Billing\StripeBillingProvider;
+use Bliptrace\Core\Contracts\EntitlementGate;
+use Bliptrace\Core\Models\Account;
+use Bliptrace\Core\Models\BillingEvent;
+use Bliptrace\Core\Models\Entitlement;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Stripe\Exception\SignatureVerificationException;
 use Stripe\StripeClient;

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Reporting;
+namespace Bliptrace\Core\Reporting;
 
-use G8Scope\Core\Contracts\ReportGenerator;
-use G8Scope\Core\Enums\ReportType;
-use G8Scope\Core\Models\Issue;
+use Bliptrace\Core\Contracts\ReportGenerator;
+use Bliptrace\Core\Enums\ReportType;
+use Bliptrace\Core\Models\Issue;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -25,7 +25,7 @@ class FilesystemReportGenerator implements ReportGenerator
             ->limit($options['limit'] ?? 100)
             ->get(['uuid', 'type', 'status', 'level', 'occurrences_count', 'last_seen_at']);
 
-        $path = sprintf('g8scope/reports/%d-%s.%s', $projectId, uniqid(), $type->value);
+        $path = sprintf('bliptrace/reports/%d-%s.%s', $projectId, uniqid(), $type->value);
         $content = $type === ReportType::Csv
             ? $this->csv($rows->toArray())
             : $this->pdf($projectId, $rows->count());
@@ -52,7 +52,7 @@ class FilesystemReportGenerator implements ReportGenerator
 
     private function pdf(int $projectId, int $count): string
     {
-        $text = "g8scope report - project {$projectId} - {$count} issues";
+        $text = "Bliptrace report - project {$projectId} - {$count} issues";
         // Minimal single-page PDF.
         $body = "BT /F1 14 Tf 72 720 Td ({$text}) Tj ET";
         $objs = [

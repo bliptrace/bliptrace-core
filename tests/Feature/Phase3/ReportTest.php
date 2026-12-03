@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Actions\GenerateReport;
-use G8Scope\Core\Enums\ReportType;
-use G8Scope\Core\Models\Account;
+use Bliptrace\Core\Actions\GenerateReport;
+use Bliptrace\Core\Enums\ReportType;
+use Bliptrace\Core\Models\Account;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 

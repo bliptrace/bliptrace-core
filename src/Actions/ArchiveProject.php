@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Models\Project;
+use Bliptrace\Core\Models\Project;
 use Illuminate\Support\Facades\DB;
 
 /**

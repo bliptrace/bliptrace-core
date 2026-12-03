@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Enums\ProjectRole;
+use Bliptrace\Core\Enums\ProjectRole;
 
 it('grants the owner every ability', function () {
     foreach (['view', 'triage', 'manage_keys', 'manage_members', 'manage_rules', 'update', 'delete'] as $ability) {

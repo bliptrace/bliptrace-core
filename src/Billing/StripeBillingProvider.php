@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Billing;
+namespace Bliptrace\Core\Billing;
 
-use G8Scope\Core\Actions\GrantCapability;
-use G8Scope\Core\Actions\RevokeSeats;
-use G8Scope\Core\Contracts\BillingProvider;
-use G8Scope\Core\Models\BillingEvent;
+use Bliptrace\Core\Actions\GrantCapability;
+use Bliptrace\Core\Actions\RevokeSeats;
+use Bliptrace\Core\Contracts\BillingProvider;
+use Bliptrace\Core\Models\BillingEvent;
 use Stripe\Checkout\Session;
 use Stripe\Event;
 use Stripe\Exception\SignatureVerificationException;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Actions\RecordOccurrence;
-use G8Scope\Core\Contracts\OccurrenceStore;
-use G8Scope\Core\Models\Account;
+use Bliptrace\Core\Actions\RecordOccurrence;
+use Bliptrace\Core\Contracts\OccurrenceStore;
+use Bliptrace\Core\Models\Account;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;

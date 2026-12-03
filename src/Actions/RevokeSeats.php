@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Models\Entitlement;
+use Bliptrace\Core\Models\Entitlement;
 
 /**
  * Take back seats when their Stripe subscription ends (ADR-002). The inverse of

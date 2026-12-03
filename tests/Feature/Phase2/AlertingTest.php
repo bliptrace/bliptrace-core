@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Alerting\AlertDispatcher;
-use G8Scope\Core\Contracts\IssueStore;
-use G8Scope\Core\Contracts\Notifier;
-use G8Scope\Core\Enums\IssueStatus;
-use G8Scope\Core\Models\Account;
+use Bliptrace\Core\Alerting\AlertDispatcher;
+use Bliptrace\Core\Contracts\IssueStore;
+use Bliptrace\Core\Contracts\Notifier;
+use Bliptrace\Core\Enums\IssueStatus;
+use Bliptrace\Core\Models\Account;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 

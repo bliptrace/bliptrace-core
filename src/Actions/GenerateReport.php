@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Contracts\ReportGenerator;
-use G8Scope\Core\Enums\ReportType;
-use G8Scope\Core\Models\Project;
-use G8Scope\Core\Models\Report;
+use Bliptrace\Core\Contracts\ReportGenerator;
+use Bliptrace\Core\Enums\ReportType;
+use Bliptrace\Core\Models\Project;
+use Bliptrace\Core\Models\Report;
 
 /** Generate a report artifact and record it (spec §16, §18). */
 class GenerateReport

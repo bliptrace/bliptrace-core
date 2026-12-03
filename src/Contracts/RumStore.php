@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Contracts;
+namespace Bliptrace\Core\Contracts;
 
 /**
  * Real-User-Monitoring store (spec §8, RUM — P3). Driver-based: Postgres (rows from

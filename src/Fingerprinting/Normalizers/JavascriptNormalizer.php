@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Fingerprinting\Normalizers;
+namespace Bliptrace\Core\Fingerprinting\Normalizers;
 
 /**
  * JavaScript stack normaliser: strip origin/host, cache-busting hashes and query

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Notifications;
+namespace Bliptrace\Core\Notifications;
 
 interface NotificationChannel
 {

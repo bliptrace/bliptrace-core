@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Notifications\Channels;
+namespace Bliptrace\Core\Notifications\Channels;
 
-use G8Scope\Core\Notifications\NotificationChannel;
+use Bliptrace\Core\Notifications\NotificationChannel;
 use Illuminate\Support\Facades\Http;
 
 class WebhookChannel implements NotificationChannel

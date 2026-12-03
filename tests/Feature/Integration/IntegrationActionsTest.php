@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Actions\ArchiveProject;
-use G8Scope\Core\Actions\CreateProject;
-use G8Scope\Core\Actions\IssueIngestKey;
-use G8Scope\Core\Actions\PurgeProject;
-use G8Scope\Core\Actions\RecordDeploy;
-use G8Scope\Core\Actions\RevokeIngestKey;
-use G8Scope\Core\Models\Account;
-use G8Scope\Core\Models\IngestKey;
-use G8Scope\Core\Models\Project;
+use Bliptrace\Core\Actions\ArchiveProject;
+use Bliptrace\Core\Actions\CreateProject;
+use Bliptrace\Core\Actions\IssueIngestKey;
+use Bliptrace\Core\Actions\PurgeProject;
+use Bliptrace\Core\Actions\RecordDeploy;
+use Bliptrace\Core\Actions\RevokeIngestKey;
+use Bliptrace\Core\Models\Account;
+use Bliptrace\Core\Models\IngestKey;
+use Bliptrace\Core\Models\Project;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;

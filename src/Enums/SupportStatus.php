@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Enums;
+namespace Bliptrace\Core\Enums;
 
 use CleaniqueCoders\Traitify\Concerns\InteractsWithEnum;
 use CleaniqueCoders\Traitify\Contracts\Enum;

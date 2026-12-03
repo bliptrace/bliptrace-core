@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Stores;
+namespace Bliptrace\Core\Stores;
 
-use G8Scope\Core\Contracts\IssueStore;
-use G8Scope\Core\Enums\IssueStatus;
-use G8Scope\Core\Models\Issue;
+use Bliptrace\Core\Contracts\IssueStore;
+use Bliptrace\Core\Enums\IssueStatus;
+use Bliptrace\Core\Models\Issue;
 use Illuminate\Support\Facades\DB;
 
 /**

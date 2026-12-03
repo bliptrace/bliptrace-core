@@ -2,64 +2,64 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core;
+namespace Bliptrace\Core;
 
-use G8Scope\Core\Actions\GrantCapability;
-use G8Scope\Core\Alerting\AlertDispatcher;
-use G8Scope\Core\Apm\EloquentApmStore;
-use G8Scope\Core\Billing\ManualBillingProvider;
-use G8Scope\Core\Billing\StripeBillingProvider;
-use G8Scope\Core\Console\MaintainOccurrencesCommand;
-use G8Scope\Core\Contracts\ApmStore;
-use G8Scope\Core\Contracts\BillingProvider;
-use G8Scope\Core\Contracts\EndpointResolver;
-use G8Scope\Core\Contracts\EntitlementGate;
-use G8Scope\Core\Contracts\Fingerprinter;
-use G8Scope\Core\Contracts\IssueStore;
-use G8Scope\Core\Contracts\MetricStore;
-use G8Scope\Core\Contracts\Notifier;
-use G8Scope\Core\Contracts\OccurrenceStore;
-use G8Scope\Core\Contracts\OccurrenceWriter;
-use G8Scope\Core\Contracts\ReportGenerator;
-use G8Scope\Core\Contracts\RumStore;
-use G8Scope\Core\Contracts\Scrubber;
-use G8Scope\Core\Contracts\SupportProvider;
-use G8Scope\Core\Contracts\TenantConnectionResolver;
-use G8Scope\Core\Endpoints\DefaultEndpointResolver;
-use G8Scope\Core\Entitlement\EloquentEntitlementGate;
-use G8Scope\Core\Fingerprinting\DefaultFingerprinter;
-use G8Scope\Core\Fingerprinting\NormalizerRegistry;
-use G8Scope\Core\Fingerprinting\Normalizers\GoNormalizer;
-use G8Scope\Core\Fingerprinting\Normalizers\JavascriptNormalizer;
-use G8Scope\Core\Fingerprinting\Normalizers\PhpNormalizer;
-use G8Scope\Core\Fingerprinting\Normalizers\PythonNormalizer;
-use G8Scope\Core\Isolation\DefaultTenantConnectionResolver;
-use G8Scope\Core\Metrics\EloquentMetricStore;
-use G8Scope\Core\Models\Project;
-use G8Scope\Core\Notifications\ChannelNotifier;
-use G8Scope\Core\Notifications\Channels\MailChannel;
-use G8Scope\Core\Notifications\Channels\SlackChannel;
-use G8Scope\Core\Notifications\Channels\TelegramChannel;
-use G8Scope\Core\Notifications\Channels\WebhookChannel;
-use G8Scope\Core\Observers\ProjectObserver;
-use G8Scope\Core\Privacy\PiiProtectionScrubber;
-use G8Scope\Core\Reporting\FilesystemReportGenerator;
-use G8Scope\Core\Rum\EloquentRumStore;
-use G8Scope\Core\Stores\EloquentIssueStore;
-use G8Scope\Core\Stores\PostgresOccurrenceStore;
-use G8Scope\Core\Support\G8DeskSupportProvider;
+use Bliptrace\Core\Actions\GrantCapability;
+use Bliptrace\Core\Alerting\AlertDispatcher;
+use Bliptrace\Core\Apm\EloquentApmStore;
+use Bliptrace\Core\Billing\ManualBillingProvider;
+use Bliptrace\Core\Billing\StripeBillingProvider;
+use Bliptrace\Core\Console\MaintainOccurrencesCommand;
+use Bliptrace\Core\Contracts\ApmStore;
+use Bliptrace\Core\Contracts\BillingProvider;
+use Bliptrace\Core\Contracts\EndpointResolver;
+use Bliptrace\Core\Contracts\EntitlementGate;
+use Bliptrace\Core\Contracts\Fingerprinter;
+use Bliptrace\Core\Contracts\IssueStore;
+use Bliptrace\Core\Contracts\MetricStore;
+use Bliptrace\Core\Contracts\Notifier;
+use Bliptrace\Core\Contracts\OccurrenceStore;
+use Bliptrace\Core\Contracts\OccurrenceWriter;
+use Bliptrace\Core\Contracts\ReportGenerator;
+use Bliptrace\Core\Contracts\RumStore;
+use Bliptrace\Core\Contracts\Scrubber;
+use Bliptrace\Core\Contracts\SupportProvider;
+use Bliptrace\Core\Contracts\TenantConnectionResolver;
+use Bliptrace\Core\Endpoints\DefaultEndpointResolver;
+use Bliptrace\Core\Entitlement\EloquentEntitlementGate;
+use Bliptrace\Core\Fingerprinting\DefaultFingerprinter;
+use Bliptrace\Core\Fingerprinting\NormalizerRegistry;
+use Bliptrace\Core\Fingerprinting\Normalizers\GoNormalizer;
+use Bliptrace\Core\Fingerprinting\Normalizers\JavascriptNormalizer;
+use Bliptrace\Core\Fingerprinting\Normalizers\PhpNormalizer;
+use Bliptrace\Core\Fingerprinting\Normalizers\PythonNormalizer;
+use Bliptrace\Core\Isolation\DefaultTenantConnectionResolver;
+use Bliptrace\Core\Metrics\EloquentMetricStore;
+use Bliptrace\Core\Models\Project;
+use Bliptrace\Core\Notifications\ChannelNotifier;
+use Bliptrace\Core\Notifications\Channels\MailChannel;
+use Bliptrace\Core\Notifications\Channels\SlackChannel;
+use Bliptrace\Core\Notifications\Channels\TelegramChannel;
+use Bliptrace\Core\Notifications\Channels\WebhookChannel;
+use Bliptrace\Core\Observers\ProjectObserver;
+use Bliptrace\Core\Privacy\PiiProtectionScrubber;
+use Bliptrace\Core\Reporting\FilesystemReportGenerator;
+use Bliptrace\Core\Rum\EloquentRumStore;
+use Bliptrace\Core\Stores\EloquentIssueStore;
+use Bliptrace\Core\Stores\PostgresOccurrenceStore;
+use Bliptrace\Core\Support\G8DeskSupportProvider;
 use Illuminate\Console\Scheduling\Schedule;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
-class G8ScopeCoreServiceProvider extends PackageServiceProvider
+class BliptraceCoreServiceProvider extends PackageServiceProvider
 {
     public function configurePackage(Package $package): void
     {
-        // spatie/laravel-package-tools: config/g8scope.php (tag g8scope-config) +
+        // spatie/laravel-package-tools: config/bliptrace.php (tag bliptrace-config) +
         // auto-discovered, publishable, auto-run migrations from database/migrations.
         $package
-            ->name('g8scope')
+            ->name('bliptrace')
             ->hasConfigFile()
             ->hasCommand(MaintainOccurrencesCommand::class)
             ->discoversMigrations();
@@ -85,7 +85,7 @@ class G8ScopeCoreServiceProvider extends PackageServiceProvider
         $this->bindDriver(
             SupportProvider::class,
             'support_provider',
-            fn () => G8DeskSupportProvider::fromConfig((array) config('g8scope.g8desk', [])),
+            fn () => G8DeskSupportProvider::fromConfig((array) config('bliptrace.g8desk', [])),
         );
 
         $this->app->singleton(
@@ -100,7 +100,7 @@ class G8ScopeCoreServiceProvider extends PackageServiceProvider
 
         // Occurrence partitions + retention, daily, wherever the host app runs its scheduler.
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
-            $schedule->command('g8scope:occurrences:maintain')->daily()->withoutOverlapping();
+            $schedule->command('bliptrace:occurrences:maintain')->daily()->withoutOverlapping();
         });
 
         // Ensure migrations load for consumers and tests (not just publishable).
@@ -115,7 +115,7 @@ class G8ScopeCoreServiceProvider extends PackageServiceProvider
     private function bindDriver(string $contract, string $configKey, callable $default): void
     {
         $this->app->singleton($contract, function ($app) use ($configKey, $default) {
-            $class = config("g8scope.drivers.{$configKey}");
+            $class = config("bliptrace.drivers.{$configKey}");
 
             return $class ? $app->make($class) : $default();
         });
@@ -144,13 +144,13 @@ class G8ScopeCoreServiceProvider extends PackageServiceProvider
         $this->app->singleton(
             StripeBillingProvider::class,
             fn ($app) => StripeBillingProvider::fromConfig(
-                (array) config('g8scope.billing', []),
+                (array) config('bliptrace.billing', []),
                 $app->make(GrantCapability::class),
             ),
         );
 
-        // config('g8scope.drivers.billing_provider') resolves to StripeBillingProvider::class
-        // when BLIPTRACE_BILLING_DRIVER=stripe (G8SCOPE_* fallback); otherwise the manual (admin unlock) default.
+        // config('bliptrace.drivers.billing_provider') resolves to StripeBillingProvider::class
+        // when BLIPTRACE_BILLING_DRIVER=stripe; otherwise the manual (admin unlock) default.
         $this->bindDriver(BillingProvider::class, 'billing_provider', fn () => new ManualBillingProvider);
     }
 

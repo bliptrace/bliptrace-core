@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Support;
+namespace Bliptrace\Core\Support;
 
-use G8Scope\Core\Contracts\SupportProvider;
+use Bliptrace\Core\Contracts\SupportProvider;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
@@ -40,9 +40,9 @@ class G8DeskSupportProvider implements SupportProvider
             ->post('/tickets', [
                 'organization' => $this->organization,
                 'product' => $this->product,
-                'subject' => "g8scope issue {$issueUuid}",
+                'subject' => "Bliptrace issue {$issueUuid}",
                 'context' => $scrubbedContext,
-                'source' => 'g8scope',
+                'source' => 'bliptrace',
                 'external_ref' => $issueUuid,
             ]);
 

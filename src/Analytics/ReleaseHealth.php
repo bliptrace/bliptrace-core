@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Analytics;
+namespace Bliptrace\Core\Analytics;
 
-use G8Scope\Core\Models\Issue;
-use G8Scope\Core\Stores\PostgresOccurrenceStore;
+use Bliptrace\Core\Models\Issue;
+use Bliptrace\Core\Stores\PostgresOccurrenceStore;
 
 /**
  * Compare error health across two releases (spec §8, P3): new issues introduced and

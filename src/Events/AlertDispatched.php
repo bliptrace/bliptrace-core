@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Events;
+namespace Bliptrace\Core\Events;
 
-use G8Scope\Core\Models\Issue;
+use Bliptrace\Core\Models\Issue;
 use Illuminate\Foundation\Events\Dispatchable;
 
 class AlertDispatched

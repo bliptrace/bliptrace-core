@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Contracts;
+use Bliptrace\Core\Contracts;
 
 dataset('contracts', [
     Contracts\Fingerprinter::class,

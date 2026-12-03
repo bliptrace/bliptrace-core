@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Notifications;
+namespace Bliptrace\Core\Notifications;
 
-use G8Scope\Core\Contracts\Notifier;
+use Bliptrace\Core\Contracts\Notifier;
 use InvalidArgumentException;
 
 /**

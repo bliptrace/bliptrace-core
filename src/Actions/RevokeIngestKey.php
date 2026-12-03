@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Models\IngestKey;
+use Bliptrace\Core\Models\IngestKey;
 
 /** Revoke an ingest key. Idempotent: an already-revoked key keeps its original time. */
 class RevokeIngestKey

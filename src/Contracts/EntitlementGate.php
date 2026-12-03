@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Contracts;
+namespace Bliptrace\Core\Contracts;
 
 /**
  * Account-level entitlement gate (spec §13). Checks permanent capability flags

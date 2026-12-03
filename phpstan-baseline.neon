@@ -1,79 +1,79 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Method G8Scope\\Core\\Actions\\GenerateReport\:\:__invoke\(\) should return G8Scope\\Core\\Models\\Report but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			message: '#^Method Bliptrace\\Core\\Actions\\GenerateReport\:\:__invoke\(\) should return Bliptrace\\Core\\Models\\Report but returns Illuminate\\Database\\Eloquent\\Model\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Actions/GenerateReport.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Project\:\:\$account_id\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Project\:\:\$account_id\.$#'
 			identifier: property.notFound
 			count: 2
 			path: src/Actions/InviteMember.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$project_id\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$project_id\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/Actions/OpenIncident.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$fingerprint\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$fingerprint\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/Actions/RequestSupport.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$message\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$message\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/Actions/RequestSupport.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$project_id\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$project_id\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/Actions/RequestSupport.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$type\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$type\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/Actions/RequestSupport.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$uuid\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$uuid\.$#'
 			identifier: property.notFound
 			count: 2
 			path: src/Actions/RequestSupport.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Incident\:\:\$opened_at\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Incident\:\:\$opened_at\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/Actions/ResolveIncident.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Project\:\:\$account_id\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Project\:\:\$account_id\.$#'
 			identifier: property.notFound
 			count: 2
 			path: src/Actions/SwitchEndpoint.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$message\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$message\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/Alerting/AlertDispatcher.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$type\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$type\.$#'
 			identifier: property.notFound
 			count: 2
 			path: src/Alerting/AlertDispatcher.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$uuid\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$uuid\.$#'
 			identifier: property.notFound
 			count: 2
 			path: src/Alerting/AlertDispatcher.php
@@ -109,37 +109,37 @@ parameters:
 			path: src/Entitlement/EloquentEntitlementGate.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\IngestKey\:\:\$revoked_at\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\IngestKey\:\:\$revoked_at\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/Models/IngestKey.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Project\:\:\$account_id\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Project\:\:\$account_id\.$#'
 			identifier: property.notFound
 			count: 2
 			path: src/Observers/ProjectObserver.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$last_seen_at\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$last_seen_at\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/Stores/EloquentIssueStore.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$occurrences_count\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$occurrences_count\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/Stores/EloquentIssueStore.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$resolved_at\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$resolved_at\.$#'
 			identifier: property.notFound
 			count: 2
 			path: src/Stores/EloquentIssueStore.php
 
 		-
-			message: '#^Access to an undefined property G8Scope\\Core\\Models\\Issue\:\:\$status\.$#'
+			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Issue\:\:\$status\.$#'
 			identifier: property.notFound
 			count: 2
 			path: src/Stores/EloquentIssueStore.php

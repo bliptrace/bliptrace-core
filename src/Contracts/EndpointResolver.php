@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Contracts;
+namespace Bliptrace\Core\Contracts;
 
 /**
  * Resolves the endpoint URL a project uses for a given kind (api|mcp): the bound

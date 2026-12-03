@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
+use Bliptrace\Core\Alerting\AlertDispatcher;
+use Bliptrace\Core\Contracts\Fingerprinter;
+use Bliptrace\Core\Contracts\IssueStore;
+use Bliptrace\Core\Contracts\OccurrenceWriter;
+use Bliptrace\Core\Contracts\Scrubber;
+use Bliptrace\Core\Models\Issue;
 use Carbon\CarbonImmutable;
-use G8Scope\Core\Alerting\AlertDispatcher;
-use G8Scope\Core\Contracts\Fingerprinter;
-use G8Scope\Core\Contracts\IssueStore;
-use G8Scope\Core\Contracts\OccurrenceWriter;
-use G8Scope\Core\Contracts\Scrubber;
-use G8Scope\Core\Models\Issue;
 
 /**
  * Invokable Action: scrub → fingerprint → upsert issue (PG) → record occurrence

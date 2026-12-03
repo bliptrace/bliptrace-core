@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Fingerprinting\Normalizers;
+namespace Bliptrace\Core\Fingerprinting\Normalizers;
 
 /** Go stack normaliser: strip module versions and the module cache path. */
 class GoNormalizer extends GenericNormalizer

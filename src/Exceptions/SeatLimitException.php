@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Exceptions;
+namespace Bliptrace\Core\Exceptions;
 
 use RuntimeException;
 

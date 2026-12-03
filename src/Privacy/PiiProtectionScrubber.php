@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Privacy;
+namespace Bliptrace\Core\Privacy;
 
+use Bliptrace\Core\Contracts\Scrubber;
 use CleaniqueCoders\PiiProtection\Contracts\MaskStrategy;
 use CleaniqueCoders\PiiProtection\Masking\FullStrategy;
-use G8Scope\Core\Contracts\Scrubber;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
@@ -131,7 +131,7 @@ class PiiProtectionScrubber implements Scrubber
             return $this->scan($text, 0).$tail;
         } catch (RuntimeException) {
             self::$failures++;
-            Log::warning('g8scope scrubber: regex failed, value redacted', ['error' => preg_last_error_msg()]);
+            Log::warning('bliptrace scrubber: regex failed, value redacted', ['error' => preg_last_error_msg()]);
 
             return self::REDACTION;
         }

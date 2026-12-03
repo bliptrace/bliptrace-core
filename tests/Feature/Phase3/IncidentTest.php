@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use G8Scope\Core\Actions\OpenIncident;
-use G8Scope\Core\Actions\ResolveIncident;
-use G8Scope\Core\Models\Account;
+use Bliptrace\Core\Actions\OpenIncident;
+use Bliptrace\Core\Actions\ResolveIncident;
+use Bliptrace\Core\Models\Account;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 

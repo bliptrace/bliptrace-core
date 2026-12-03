@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
+use Bliptrace\Core\Enums\EndpointType;
+use Bliptrace\Core\Enums\Environment;
+use Bliptrace\Core\Enums\IssueStatus;
+use Bliptrace\Core\Enums\Level;
+use Bliptrace\Core\Enums\ProjectRole;
+use Bliptrace\Core\Enums\ReportType;
+use Bliptrace\Core\Enums\SupportStatus;
 use CleaniqueCoders\Traitify\Contracts\Enum;
-use G8Scope\Core\Enums\EndpointType;
-use G8Scope\Core\Enums\Environment;
-use G8Scope\Core\Enums\IssueStatus;
-use G8Scope\Core\Enums\Level;
-use G8Scope\Core\Enums\ProjectRole;
-use G8Scope\Core\Enums\ReportType;
-use G8Scope\Core\Enums\SupportStatus;
 
 dataset('enums', [
     [IssueStatus::class],

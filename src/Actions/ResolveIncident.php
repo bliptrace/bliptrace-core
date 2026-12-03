@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Actions;
+namespace Bliptrace\Core\Actions;
 
-use G8Scope\Core\Models\Incident;
+use Bliptrace\Core\Models\Incident;
 
 /** Resolve an incident and compute MTTR in seconds (spec §7, P2). */
 class ResolveIncident

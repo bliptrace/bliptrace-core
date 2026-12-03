@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Core\Contracts;
+namespace Bliptrace\Core\Contracts;
 
-use G8Scope\Core\Enums\IssueStatus;
+use Bliptrace\Core\Enums\IssueStatus;
 
 /**
  * Issue persistence in Postgres (spec §8). Dedup is an upsert
