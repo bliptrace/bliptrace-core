@@ -28,20 +28,12 @@ jobs:
       BLIPTRACE_PG_PORT: 5432
 
     steps:
-      # Multi-repo: core depends on bliptrace-contracts via a sibling path repository,
-      # so check both out side by side. GH_PAT must grant read on the private
-      # contracts repo (a fine-grained PAT or org token).
+      # bliptrace-contracts is public and resolved from its tagged releases through the
+      # vcs repository in composer.json, so no sibling checkout or token is needed.
       - name: Checkout core
         uses: actions/checkout@v4
         with:
           path: bliptrace-core
-
-      - name: Checkout contracts (path dependency)
-        uses: actions/checkout@v4
-        with:
-          repository: bliptrace/bliptrace-contracts
-          path: bliptrace-contracts
-          token: ${{ secrets.GH_PAT }}
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
