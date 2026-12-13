@@ -172,6 +172,10 @@ dataset('scrub_envelope_vectors', function (): array {
             ['X-Api-Key' => 'a', 'db_password' => 'b', 'client_secret' => 'c', 'HTTP_AUTHORIZATION' => 'd', 'PHP_AUTH_PW' => 'e', 'access_key' => 'f', 'csrf_token' => 'g', 'Set-Cookie' => 'h', 'session_id' => 'i'],
             ['X-Api-Key' => $r, 'db_password' => $r, 'client_secret' => $r, 'HTTP_AUTHORIZATION' => $r, 'PHP_AUTH_PW' => $r, 'access_key' => $r, 'csrf_token' => $r, 'Set-Cookie' => $r, 'session_id' => $r],
         ],
+        'camelCase key names are split before matching' => [
+            ['accessKey' => 'a', 'APIKey' => 'b', 'privateKeyId' => 'c', 'sessionId' => 'd', 'keyboardLayout' => 'us', 'monkeyName' => 'x'],
+            ['accessKey' => $r, 'APIKey' => $r, 'privateKeyId' => $r, 'sessionId' => $r, 'keyboardLayout' => 'us', 'monkeyName' => 'x'],
+        ],
         'key only as a whole token' => [
             ['monkey' => 'banana', 'keyboard_layout' => 'us', 'keys' => 'x'],
             ['monkey' => 'banana', 'keyboard_layout' => 'us', 'keys' => 'x'],

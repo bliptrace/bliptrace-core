@@ -4,6 +4,20 @@ All notable changes to `bliptrace/core` will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Spike alerts are windowed: a rule with `threshold` fires when the issue has at least that many
+  occurrences in its last `window_minutes` (default 60), then is held back for `cooldown_minutes`
+  (default: the window) through the cache. Before, it fired only when the lifetime
+  `occurrences_count` was *exactly* the threshold, so a scan that saw 51 of a 50 threshold never fired.
+- `PiiProtectionScrubber` splits camelCase / PascalCase key names before matching, so `accessKey`,
+  `APIKey` and `privateKeyId` are redacted by name (parity with bliptrace-api).
+
+### Added
+- `AlertConditions`: typed view of `alert_rules.conditions`, with `levels`, `environments` and
+  `releases` filters (empty = any) matched against the issue's own columns.
+- `OccurrenceCounter` contract (`countSince`), implemented by `PostgresOccurrenceStore` and injected
+  into `AlertDispatcher` (kept separate from `OccurrenceStore` so host test doubles keep working).
+
 ## [0.4.0] - 2026-12-03
 
 ### Changed (breaking)

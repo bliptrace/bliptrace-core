@@ -26,8 +26,8 @@ use RuntimeException;
  * Fail closed: if any regex errors (backtrack/JIT limit), the whole value becomes
  * [REDACTED] and a warning is logged without the value.
  *
- * Known gap, shared with Go: camelCase keys (accessKey, apiToken is fine — token is a
- * substring) are not split, so `accessKey` is not redacted by name.
+ * Key names are split on camelCase boundaries before matching (accessKey → access_key,
+ * APIKey → api_key), the same way the Go scrubber does, so `accessKey` is redacted by name.
  *
  * The patterns mirror the Go ingest scrubber (bliptrace-api/internal/scrub) so the
  * dashboard and the ingest path mask identically. event_id / occurred_at are skipped
@@ -139,7 +139,7 @@ class PiiProtectionScrubber implements Scrubber
 
     public function sensitiveKey(string $key): bool
     {
-        $k = str_replace('-', '_', strtolower($key));
+        $k = str_replace('-', '_', strtolower(self::snake($key)));
         $k = str_starts_with($k, 'http_') ? substr($k, 5) : $k;
 
         if (in_array($k, $this->redactKeys, true)) {
@@ -153,6 +153,12 @@ class PiiProtectionScrubber implements Scrubber
         }
 
         return in_array(self::KEY_TOKEN, explode('_', $k), true);
+    }
+
+    /** Split camelCase / PascalCase boundaries with `_` (accessKey → access_Key, APIKey → API_Key). */
+    private static function snake(string $key): string
+    {
+        return (string) preg_replace('/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/', '_', $key);
     }
 
     /**
