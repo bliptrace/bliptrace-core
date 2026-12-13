@@ -39,6 +39,7 @@ class EloquentRumStore implements RumStore
             ->where('occurred_at', '>=', now()->subHours($sinceHours))
             ->selectRaw('metric, avg(value) as average, count(*) as samples')
             ->groupBy('metric')
+            ->toBase() // aggregate rows (metric/average/samples), not WebVital models
             ->get();
 
         $vitals = [];

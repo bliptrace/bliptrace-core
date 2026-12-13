@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Bliptrace\Core\Stores;
 
+use Bliptrace\Core\Contracts\OccurrenceCounter;
 use Bliptrace\Core\Contracts\OccurrenceStore;
 use Bliptrace\Core\Contracts\OccurrenceWriter;
+use DateTimeInterface;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -20,7 +22,7 @@ use Illuminate\Support\Str;
  * event_id with a different occurred_at lands as a second row. Clients must replay
  * the original occurred_at.
  */
-class PostgresOccurrenceStore implements OccurrenceStore, OccurrenceWriter
+class PostgresOccurrenceStore implements OccurrenceCounter, OccurrenceStore, OccurrenceWriter
 {
     private const TABLE = 'occurrences';
 
@@ -77,6 +79,11 @@ class PostgresOccurrenceStore implements OccurrenceStore, OccurrenceWriter
         );
     }
 
+    public function countSince(string $issueUuid, DateTimeInterface $since): int
+    {
+        return $this->issueQuery($issueUuid)->where('occurred_at', '>=', $since)->count();
+    }
+
     /** Total occurrences for a project release — used by ReleaseHealth. */
     public function countForRelease(int $projectId, string $release): int
     {
@@ -89,7 +96,7 @@ class PostgresOccurrenceStore implements OccurrenceStore, OccurrenceWriter
      * @param  array<int,int>  $projectIds
      * @return array<int,int> project_id => count (projects without events are absent)
      */
-    public function countsSince(array $projectIds, \DateTimeInterface $since): array
+    public function countsSince(array $projectIds, DateTimeInterface $since): array
     {
         if ($projectIds === []) {
             return [];

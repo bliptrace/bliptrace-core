@@ -7,7 +7,19 @@ namespace Bliptrace\Core\Models;
 use Bliptrace\Core\Concerns\HasDualKey;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id
+ * @property string $uuid
+ * @property int $project_id
+ * @property string|null $name
+ * @property string $prefix
+ * @property string $key_hash
+ * @property string|null $last_four
+ * @property Carbon|null $last_used_at
+ * @property Carbon|null $revoked_at
+ */
 class IngestKey extends Model
 {
     use HasDualKey;

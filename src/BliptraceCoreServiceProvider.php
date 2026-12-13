@@ -18,6 +18,7 @@ use Bliptrace\Core\Contracts\Fingerprinter;
 use Bliptrace\Core\Contracts\IssueStore;
 use Bliptrace\Core\Contracts\MetricStore;
 use Bliptrace\Core\Contracts\Notifier;
+use Bliptrace\Core\Contracts\OccurrenceCounter;
 use Bliptrace\Core\Contracts\OccurrenceStore;
 use Bliptrace\Core\Contracts\OccurrenceWriter;
 use Bliptrace\Core\Contracts\ReportGenerator;
@@ -90,7 +91,11 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
 
         $this->app->singleton(
             AlertDispatcher::class,
-            fn ($app) => new AlertDispatcher($app->make(Notifier::class)),
+            fn ($app) => new AlertDispatcher(
+                $app->make(Notifier::class),
+                ($store = $app->make(OccurrenceStore::class)) instanceof OccurrenceCounter ? $store : null,
+                $app->make('cache.store'),
+            ),
         );
     }
 

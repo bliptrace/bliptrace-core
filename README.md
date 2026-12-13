@@ -9,13 +9,15 @@ error-capture platform by Developers Hub Sdn Bhd. A Laravel composer package.
 
 ## Status
 
-**Scaffold.** Ships the seams — enums, the dual-ID trait, and driver contracts — plus config
-publishing and a Pest/Testbench suite. Concrete drivers, Actions, Observers and Models are the
-feature work (tracked as issues).
+**In production use** by `bliptrace-app`. Ships the domain layer: models with the dual-ID trait,
+enums, Actions, Observers, the Postgres issue and occurrence stores, the PII scrubber (parity with
+the Go ingest), alerting (lifecycle, spike, SLO burn-rate and anomaly), entitlements, Stripe/manual
+billing, g8desk support and reports — with a Pest/Testbench suite against Postgres. See
+`CHANGELOG.md` for what each release added.
 
 ## Requirements
 
-- PHP ^8.4 · Laravel ^12.0
+- PHP ^8.4 · Laravel ^12.0 or ^13.0 · PostgreSQL (tests and production)
 
 ## Install
 

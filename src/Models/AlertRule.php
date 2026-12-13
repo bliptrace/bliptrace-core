@@ -8,6 +8,15 @@ use Bliptrace\Core\Concerns\HasDualKey;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property int $id
+ * @property string $uuid
+ * @property int $project_id
+ * @property string $channel
+ * @property array<string, mixed> $target
+ * @property array<string, mixed>|null $conditions
+ * @property bool $enabled
+ */
 class AlertRule extends Model
 {
     use HasDualKey;

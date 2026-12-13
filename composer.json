@@ -52,11 +52,8 @@
     },
     "repositories": [
         {
-            "type": "path",
-            "url": "../bliptrace-contracts",
-            "options": {
-                "symlink": true
-            }
+            "type": "vcs",
+            "url": "https://github.com/bliptrace/bliptrace-contracts.git"
         }
     ],
     "config": {
