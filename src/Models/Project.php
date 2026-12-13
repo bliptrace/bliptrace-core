@@ -26,6 +26,7 @@ class Project extends Model implements Auditable
         return $this->belongsTo(Account::class);
     }
 
+    /** @return HasMany<IngestKey, $this> */
     public function ingestKeys(): HasMany
     {
         return $this->hasMany(IngestKey::class);
@@ -61,6 +62,7 @@ class Project extends Model implements Auditable
         return $this->hasMany(AlertRule::class);
     }
 
+    /** @return HasMany<Deploy, $this> */
     public function deploys(): HasMany
     {
         return $this->hasMany(Deploy::class);

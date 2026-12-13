@@ -49,12 +49,6 @@ parameters:
 			path: src/Entitlement/EloquentEntitlementGate.php
 
 		-
-			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\IngestKey\:\:\$revoked_at\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/Models/IngestKey.php
-
-		-
 			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Project\:\:\$account_id\.$#'
 			identifier: property.notFound
 			count: 2

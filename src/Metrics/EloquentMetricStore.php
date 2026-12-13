@@ -42,6 +42,7 @@ class EloquentMetricStore implements MetricStore
             ->selectRaw('date(recorded_at) as day, sum(value) as total, count(*) as points')
             ->groupBy('day')
             ->orderBy('day')
+            ->toBase() // aggregate rows (day/total/points), not MetricPoint models
             ->get()
             ->map(fn ($r) => [
                 'day' => (string) $r->day,

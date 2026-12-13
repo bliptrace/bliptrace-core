@@ -20,6 +20,7 @@ class Account extends Model
         return $this->hasOne(Entitlement::class);
     }
 
+    /** @return HasMany<Project, $this> */
     public function projects(): HasMany
     {
         return $this->hasMany(Project::class);
