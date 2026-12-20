@@ -12,6 +12,7 @@ use Bliptrace\Core\Billing\ManualBillingProvider;
 use Bliptrace\Core\Billing\StripeBillingProvider;
 use Bliptrace\Core\Console\CheckHeartbeatsCommand;
 use Bliptrace\Core\Console\CheckQuotasCommand;
+use Bliptrace\Core\Console\MaintainLogsCommand;
 use Bliptrace\Core\Console\MaintainOccurrencesCommand;
 use Bliptrace\Core\Console\RunUptimeChecksCommand;
 use Bliptrace\Core\Console\WakeSnoozedIssuesCommand;
@@ -83,6 +84,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             ->name('bliptrace')
             ->hasConfigFile()
             ->hasCommand(MaintainOccurrencesCommand::class)
+            ->hasCommand(MaintainLogsCommand::class)
             ->hasCommand(WakeSnoozedIssuesCommand::class)
             ->hasCommand(CheckHeartbeatsCommand::class)
             ->hasCommand(RunUptimeChecksCommand::class)
@@ -145,6 +147,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
         // Occurrence partitions + retention, daily, wherever the host app runs its scheduler.
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('bliptrace:occurrences:maintain')->daily()->withoutOverlapping();
+            $schedule->command('bliptrace:logs:maintain')->daily()->withoutOverlapping();
             // Snoozed issues reopen within a minute of their time or threshold.
             $schedule->command('bliptrace:issues:wake')->everyMinute()->withoutOverlapping();
             // Missed cron jobs go down (and alert) within a minute of their grace ending.

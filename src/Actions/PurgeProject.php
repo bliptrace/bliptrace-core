@@ -23,6 +23,7 @@ class PurgeProject
     /** Orphan-prone table => column that identifies one row within a project. */
     public const TABLES = [
         'occurrences' => 'event_id',
+        'log_records' => 'uuid',
         'web_vitals' => 'id',
         'transactions' => 'id',
         'metric_points' => 'id',
