@@ -9,6 +9,7 @@ use Bliptrace\Core\Alerting\AlertDispatcher;
 use Bliptrace\Core\Apm\EloquentApmStore;
 use Bliptrace\Core\Billing\ManualBillingProvider;
 use Bliptrace\Core\Billing\StripeBillingProvider;
+use Bliptrace\Core\Console\CheckHeartbeatsCommand;
 use Bliptrace\Core\Console\MaintainOccurrencesCommand;
 use Bliptrace\Core\Console\WakeSnoozedIssuesCommand;
 use Bliptrace\Core\Contracts\ApmStore;
@@ -68,6 +69,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             ->hasConfigFile()
             ->hasCommand(MaintainOccurrencesCommand::class)
             ->hasCommand(WakeSnoozedIssuesCommand::class)
+            ->hasCommand(CheckHeartbeatsCommand::class)
             ->discoversMigrations();
     }
 
@@ -113,6 +115,8 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             $schedule->command('bliptrace:occurrences:maintain')->daily()->withoutOverlapping();
             // Snoozed issues reopen within a minute of their time or threshold.
             $schedule->command('bliptrace:issues:wake')->everyMinute()->withoutOverlapping();
+            // Missed cron jobs go down (and alert) within a minute of their grace ending.
+            $schedule->command('bliptrace:heartbeats:check')->everyMinute()->withoutOverlapping();
         });
 
         // Ensure migrations load for consumers and tests (not just publishable).
