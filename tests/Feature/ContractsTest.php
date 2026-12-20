@@ -13,6 +13,7 @@ dataset('contracts', [
     Contracts\EndpointResolver::class,
     Contracts\EntitlementGate::class,
     Contracts\SupportProvider::class,
+    Contracts\IssueTrackerProvider::class,
     Contracts\ReportGenerator::class,
     Contracts\Notifier::class,
 ]);
