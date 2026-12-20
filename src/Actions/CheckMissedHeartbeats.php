@@ -7,6 +7,7 @@ namespace Bliptrace\Core\Actions;
 use Bliptrace\Core\Alerting\HeartbeatAlerter;
 use Bliptrace\Core\Enums\HeartbeatStatus;
 use Bliptrace\Core\Models\HeartbeatMonitor;
+use Bliptrace\Core\StatusPages\MonitorHistory;
 
 /**
  * Mark Up monitors Down once their next due time plus grace has passed, and alert
@@ -14,7 +15,10 @@ use Bliptrace\Core\Models\HeartbeatMonitor;
  */
 class CheckMissedHeartbeats
 {
-    public function __construct(private readonly HeartbeatAlerter $alerter) {}
+    public function __construct(
+        private readonly HeartbeatAlerter $alerter,
+        private readonly MonitorHistory $history,
+    ) {}
 
     /** @return int how many monitors went down */
     public function __invoke(): int
@@ -34,6 +38,7 @@ class CheckMissedHeartbeats
                     }
 
                     $monitor->forceFill(['status' => HeartbeatStatus::Down, 'down_since' => now()])->save();
+                    $this->history->record($monitor, true);
                     $this->alerter->send($monitor, HeartbeatAlerter::MISSED);
                     $down++;
                 }

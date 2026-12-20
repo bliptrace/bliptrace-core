@@ -7,6 +7,7 @@ namespace Bliptrace\Core\Actions;
 use Bliptrace\Core\Alerting\HeartbeatAlerter;
 use Bliptrace\Core\Enums\HeartbeatStatus;
 use Bliptrace\Core\Models\HeartbeatMonitor;
+use Bliptrace\Core\StatusPages\MonitorHistory;
 
 /**
  * Handle a ping from a scheduled job. A success ping marks the monitor Up and sets
@@ -16,7 +17,10 @@ use Bliptrace\Core\Models\HeartbeatMonitor;
  */
 class RecordHeartbeat
 {
-    public function __construct(private readonly HeartbeatAlerter $alerter) {}
+    public function __construct(
+        private readonly HeartbeatAlerter $alerter,
+        private readonly MonitorHistory $history,
+    ) {}
 
     public function __invoke(string $token, bool $failed = false): ?HeartbeatMonitor
     {
@@ -38,6 +42,7 @@ class RecordHeartbeat
             $monitor->status = HeartbeatStatus::Down;
             $monitor->down_since ??= now();
             $monitor->save();
+            $this->history->record($monitor, true);
 
             if (! $wasDown) {
                 $this->alerter->send($monitor, HeartbeatAlerter::FAILED);
@@ -49,6 +54,7 @@ class RecordHeartbeat
         $monitor->status = HeartbeatStatus::Up;
         $monitor->down_since = null;
         $monitor->save();
+        $this->history->record($monitor, false);
 
         if ($wasDown) {
             $this->alerter->send($monitor, HeartbeatAlerter::RECOVERED);

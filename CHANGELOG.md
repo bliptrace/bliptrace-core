@@ -16,6 +16,17 @@ All notable changes to `bliptrace/core` will be documented in this file.
 - `ReleaseHealth::releases()` / `forRelease()`: per release and environment, error events,
   errors per hour, affected users, new issues, deploy time and adoption (share of the
   environment's errors in the last 24 h). Crash-free rate stays null until SDKs send sessions.
+- Status pages: `status_pages`, `status_page_components`, `status_incidents` and
+  `status_incident_updates` tables; models `StatusPage`, `StatusPageComponent`, `StatusIncident`,
+  `StatusIncidentUpdate`; enums `StatusLevel` (unknown, operational, degraded, outage) and
+  `StatusIncidentStatus` (investigating, identified, monitoring, resolved). Actions
+  `SaveStatusPage`, `DeleteStatusPage`, `AddStatusPageComponent` (own project's uptime or
+  heartbeat monitors only), `MoveStatusPageComponent`, `RemoveStatusPageComponent`,
+  `OpenStatusIncident`, `PostStatusIncidentUpdate`, `DeleteStatusIncident`.
+  `StatusPageSnapshot` builds the public view: overall level, per-component 90-day bars and
+  uptime, active and recent incidents, with no ids, monitor URLs or tokens.
+- `monitor_daily_stats`: one row per monitor per UTC day (checks, failures), written by
+  `RunUptimeChecks`, `RecordHeartbeat` and `CheckMissedHeartbeats` through `MonitorHistory`.
 - Alert channels `discord` (incoming webhook, mentions disabled), `teams` (Workflows webhook,
   Adaptive Card) and `pagerduty` (Events API v2, one dedup key per issue so repeat alerts update
   the same incident; fatal → critical, error → error, warning → warning, else info).
