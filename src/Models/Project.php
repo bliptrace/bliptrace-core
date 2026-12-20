@@ -13,6 +13,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use OwenIt\Auditing\Auditable as AuditableTrait;
 use OwenIt\Auditing\Contracts\Auditable;
 
+/**
+ * @property int $id
+ * @property string $uuid
+ * @property int $account_id
+ * @property string $name
+ */
 class Project extends Model implements Auditable
 {
     use AuditableTrait;
@@ -105,5 +111,11 @@ class Project extends Model implements Auditable
     public function usage(): HasMany
     {
         return $this->hasMany(ProjectUsage::class);
+    }
+
+    /** @return HasMany<SourceMapFile, $this> */
+    public function sourceMapFiles(): HasMany
+    {
+        return $this->hasMany(SourceMapFile::class);
     }
 }

@@ -9,6 +9,7 @@ use Bliptrace\Core\Enums\IssueStatus;
 use Bliptrace\Core\Enums\Level;
 use Bliptrace\Core\Enums\ProjectRole;
 use Bliptrace\Core\Enums\ReportType;
+use Bliptrace\Core\Enums\SourceFileKind;
 use Bliptrace\Core\Enums\StatusIncidentStatus;
 use Bliptrace\Core\Enums\StatusLevel;
 use Bliptrace\Core\Enums\SupportStatus;
@@ -23,6 +24,7 @@ dataset('enums', [
     [ReportType::class],
     [SupportStatus::class],
     [HeartbeatStatus::class],
+    [SourceFileKind::class],
     [StatusLevel::class],
     [StatusIncidentStatus::class],
 ]);

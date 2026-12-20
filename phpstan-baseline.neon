@@ -7,22 +7,10 @@ parameters:
 			path: src/Actions/GenerateReport.php
 
 		-
-			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Project\:\:\$account_id\.$#'
-			identifier: property.notFound
-			count: 2
-			path: src/Actions/InviteMember.php
-
-		-
 			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Incident\:\:\$opened_at\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/Actions/ResolveIncident.php
-
-		-
-			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Project\:\:\$account_id\.$#'
-			identifier: property.notFound
-			count: 2
-			path: src/Actions/SwitchEndpoint.php
 
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$apiEndpoint\.$#'
@@ -47,9 +35,3 @@ parameters:
 			identifier: nullsafe.neverNull
 			count: 1
 			path: src/Entitlement/EloquentEntitlementGate.php
-
-		-
-			message: '#^Access to an undefined property Bliptrace\\Core\\Models\\Project\:\:\$account_id\.$#'
-			identifier: property.notFound
-			count: 2
-			path: src/Observers/ProjectObserver.php

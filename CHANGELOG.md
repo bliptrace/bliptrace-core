@@ -5,6 +5,16 @@ All notable changes to `bliptrace/core` will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- JavaScript source maps. `UploadSourceMapFile` stores a source map or minified file per project
+  and release on a private disk (`bliptrace.source_maps.disk`, 40 MB and 500 files per release
+  by default) in the new `source_map_files` table (`SourceMapFile`, `SourceFileKind`); a map is
+  fully decoded at upload so a bad one is refused then. Names are matched as browsers load them:
+  `~/path` on any host, or a full URL. `Symbolicator` maps frames back to the original file,
+  line and function at read time with a pure-PHP v3 `SourceMapConsumer` (no new dependency),
+  adds scrubbed context lines from `sourcesContent`, caches each position by map checksum, and
+  falls back to the minified frame on any problem. Columns come from `context.frame_columns`,
+  which the Go ingest API fills for Sentry SDK traffic. `DeleteSourceMapFile`; `PurgeProject`
+  also deletes a project's stored maps.
 - Event quotas (off by default, `BLIPTRACE_QUOTAS_ENABLED`): fair-use monthly ceilings per
   account (`bliptrace.quotas.monthly_events`: free 50k, team 500k; an entitlement's
   `monthly_event_limit` overrides) and a per-project spike cap (`bliptrace.quotas.spike_per_minute`,
