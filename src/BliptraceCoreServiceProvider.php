@@ -10,6 +10,7 @@ use Bliptrace\Core\Apm\EloquentApmStore;
 use Bliptrace\Core\Billing\ManualBillingProvider;
 use Bliptrace\Core\Billing\StripeBillingProvider;
 use Bliptrace\Core\Console\MaintainOccurrencesCommand;
+use Bliptrace\Core\Console\WakeSnoozedIssuesCommand;
 use Bliptrace\Core\Contracts\ApmStore;
 use Bliptrace\Core\Contracts\BillingProvider;
 use Bliptrace\Core\Contracts\EndpointResolver;
@@ -66,6 +67,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             ->name('bliptrace')
             ->hasConfigFile()
             ->hasCommand(MaintainOccurrencesCommand::class)
+            ->hasCommand(WakeSnoozedIssuesCommand::class)
             ->discoversMigrations();
     }
 
@@ -109,6 +111,8 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
         // Occurrence partitions + retention, daily, wherever the host app runs its scheduler.
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('bliptrace:occurrences:maintain')->daily()->withoutOverlapping();
+            // Snoozed issues reopen within a minute of their time or threshold.
+            $schedule->command('bliptrace:issues:wake')->everyMinute()->withoutOverlapping();
         });
 
         // Ensure migrations load for consumers and tests (not just publishable).

@@ -9,6 +9,13 @@ All notable changes to `bliptrace/core` will be documented in this file.
   Adaptive Card) and `pagerduty` (Events API v2, one dedup key per issue so repeat alerts update
   the same incident; fatal → critical, error → error, warning → warning, else info).
 - Alert payloads carry the issue's `level` and `environment`.
+- Snooze: `SnoozeIssue` mutes an issue until a time, until N more occurrences, or whichever
+  comes first. `bliptrace:issues:wake` (scheduled every minute) reopens it; any explicit status
+  change ends the snooze. New `issues` columns `snoozed_until`, `snooze_threshold`,
+  `snooze_baseline`.
+- Issue comments: `issue_comments` table, `IssueComment` model, `AddIssueComment` action.
+- `IssueTimeline` query: first seen, regression, status and assignee changes, and comments,
+  newest first.
 
 ## [0.5.0] - 2026-12-14
 
