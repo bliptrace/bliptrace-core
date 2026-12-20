@@ -29,6 +29,7 @@ return [
         'support_provider' => null,
         'report_generator' => null,
         'notifier' => null,
+        'host_resolver' => null,   // implements Bliptrace\Core\Uptime\HostResolver (uptime SSRF guard)
     ],
 
     // Default retention in days for the shared tier (illustrative — set during pricing).

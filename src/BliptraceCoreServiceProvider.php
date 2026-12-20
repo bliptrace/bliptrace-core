@@ -11,6 +11,7 @@ use Bliptrace\Core\Billing\ManualBillingProvider;
 use Bliptrace\Core\Billing\StripeBillingProvider;
 use Bliptrace\Core\Console\CheckHeartbeatsCommand;
 use Bliptrace\Core\Console\MaintainOccurrencesCommand;
+use Bliptrace\Core\Console\RunUptimeChecksCommand;
 use Bliptrace\Core\Console\WakeSnoozedIssuesCommand;
 use Bliptrace\Core\Contracts\ApmStore;
 use Bliptrace\Core\Contracts\BillingProvider;
@@ -54,6 +55,8 @@ use Bliptrace\Core\Rum\EloquentRumStore;
 use Bliptrace\Core\Stores\EloquentIssueStore;
 use Bliptrace\Core\Stores\PostgresOccurrenceStore;
 use Bliptrace\Core\Support\G8DeskSupportProvider;
+use Bliptrace\Core\Uptime\DnsHostResolver;
+use Bliptrace\Core\Uptime\HostResolver;
 use Illuminate\Console\Scheduling\Schedule;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
@@ -70,6 +73,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             ->hasCommand(MaintainOccurrencesCommand::class)
             ->hasCommand(WakeSnoozedIssuesCommand::class)
             ->hasCommand(CheckHeartbeatsCommand::class)
+            ->hasCommand(RunUptimeChecksCommand::class)
             ->discoversMigrations();
     }
 
@@ -80,6 +84,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
         $this->bindDriver(IssueStore::class, 'issue_store', fn () => new EloquentIssueStore);
         $this->bindOccurrenceStore();
         $this->bindNotifier();
+        $this->bindDriver(HostResolver::class, 'host_resolver', fn () => new DnsHostResolver);
 
         // P2 seams.
         $this->bindDriver(EntitlementGate::class, 'entitlement_gate', fn () => new EloquentEntitlementGate);
@@ -117,6 +122,8 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             $schedule->command('bliptrace:issues:wake')->everyMinute()->withoutOverlapping();
             // Missed cron jobs go down (and alert) within a minute of their grace ending.
             $schedule->command('bliptrace:heartbeats:check')->everyMinute()->withoutOverlapping();
+            // HTTP uptime checks that are due; a slow sweep never overlaps the next.
+            $schedule->command('bliptrace:uptime:check')->everyMinute()->withoutOverlapping();
         });
 
         // Ensure migrations load for consumers and tests (not just publishable).
