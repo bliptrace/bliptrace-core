@@ -5,6 +5,17 @@ All notable changes to `bliptrace/core` will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Two-way issue tracker sync with **GitHub Issues** and **Jira Cloud** (`IssueTrackerProvider`,
+  `TrackerRegistry`, `ArrayIssueTracker` for tests). Per-project `TrackerConnection` with
+  encrypted credentials and webhook secret; `CreateTrackerTicket` opens a PII-scrubbed ticket
+  that links back; resolving an issue closes its tickets and reopening (or a regression)
+  reopens them (queued `SyncTrackerTicket`, retries); `HandleTrackerWebhook` verifies the
+  `sha256=` HMAC, records each delivery once in `tracker_events`, and mirrors close/reopen
+  onto the issue without echoing it back. Optional auto-create for new issues matching
+  level/environment/release filters. Migrations `000035`–`000037`.
+- `ReleaseHealth::releases()` / `forRelease()`: per release and environment, error events,
+  errors per hour, affected users, new issues, deploy time and adoption (share of the
+  environment's errors in the last 24 h). Crash-free rate stays null until SDKs send sessions.
 - Alert channels `discord` (incoming webhook, mentions disabled), `teams` (Workflows webhook,
   Adaptive Card) and `pagerduty` (Events API v2, one dedup key per issue so repeat alerts update
   the same incident; fatal → critical, error → error, warning → warning, else info).

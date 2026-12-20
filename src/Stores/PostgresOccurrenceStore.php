@@ -112,6 +112,43 @@ class PostgresOccurrenceStore implements OccurrenceCounter, OccurrenceStore, Occ
             ->all();
     }
 
+    /**
+     * Error volume per release and environment since a point in time, for release
+     * health. Bounded by (project_id, occurred_at), the leading primary-key columns,
+     * so Postgres prunes to the partitions in range instead of scanning them all.
+     * Affected users counts distinct `context.user.id` values (absent ids are not counted).
+     *
+     * @return list<array{release:string,environment:string,events:int,issues:int,users:int,first_seen:string,last_seen:string}>
+     */
+    public function releaseStats(int $projectId, DateTimeInterface $since, ?string $environment = null): array
+    {
+        $userId = DB::getDriverName() === 'pgsql'
+            ? "payload->'context'->'user'->>'id'"
+            : "json_extract(payload, '$.context.user.id')";
+
+        return $this->table()
+            ->where('project_id', $projectId)
+            ->where('occurred_at', '>=', $since)
+            ->where('release', '<>', '')
+            ->when($environment !== null, fn (Builder $q) => $q->where('environment', $environment))
+            ->groupBy('release', 'environment')
+            ->selectRaw("release, environment, count(*) AS events, count(DISTINCT issue_uuid) AS issues, count(DISTINCT {$userId}) AS users, min(occurred_at) AS first_seen, max(occurred_at) AS last_seen")
+            ->orderByDesc('last_seen')
+            ->limit(200)
+            ->get()
+            ->map(static fn ($row): array => [
+                'release' => (string) $row->release,
+                'environment' => (string) $row->environment,
+                'events' => (int) $row->events,
+                'issues' => (int) $row->issues,
+                'users' => (int) $row->users,
+                'first_seen' => (string) $row->first_seen,
+                'last_seen' => (string) $row->last_seen,
+            ])
+            ->values()
+            ->all();
+    }
+
     private function table(): Builder
     {
         return DB::table(self::TABLE);
