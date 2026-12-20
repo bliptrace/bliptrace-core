@@ -32,6 +32,9 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @property Carbon|null $last_seen_at
  * @property Carbon|null $resolved_at
  * @property Carbon|null $regressed_at
+ * @property Carbon|null $snoozed_until
+ * @property int|null $snooze_threshold
+ * @property int|null $snooze_baseline
  * @property-read Project $project
  */
 class Issue extends Model implements Auditable
@@ -42,7 +45,7 @@ class Issue extends Model implements Auditable
     protected $guarded = [];
 
     /** Only audit the fields that matter for triage history. */
-    protected array $auditInclude = ['status', 'assignee_user_id', 'level'];
+    protected array $auditInclude = ['status', 'assignee_user_id', 'level', 'snoozed_until', 'snooze_threshold'];
 
     /** Transient flag set by IssueStore when a resolved issue reoccurs. Not persisted. */
     public bool $justRegressed = false;
@@ -56,6 +59,9 @@ class Issue extends Model implements Auditable
             'last_seen_at' => 'datetime',
             'resolved_at' => 'datetime',
             'regressed_at' => 'datetime',
+            'snoozed_until' => 'datetime',
+            'snooze_threshold' => 'integer',
+            'snooze_baseline' => 'integer',
             'occurrences_count' => 'integer',
         ];
     }
@@ -73,5 +79,17 @@ class Issue extends Model implements Auditable
     public function incidents(): HasMany
     {
         return $this->hasMany(Incident::class);
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(IssueComment::class);
+    }
+
+    /** Muted with a wake condition (time or occurrence threshold). */
+    public function isSnoozed(): bool
+    {
+        return $this->status === IssueStatus::Muted
+            && ($this->snoozed_until !== null || $this->snooze_threshold !== null);
     }
 }

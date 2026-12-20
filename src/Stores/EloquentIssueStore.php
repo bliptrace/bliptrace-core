@@ -68,6 +68,10 @@ class EloquentIssueStore implements IssueStore
         $issue = Issue::where('uuid', $issueUuid)->firstOrFail();
         $issue->status = $status;
         $issue->resolved_at = $status === IssueStatus::Resolved ? now() : null;
+        // Any explicit status change (a plain mute included) ends a snooze.
+        $issue->snoozed_until = null;
+        $issue->snooze_threshold = null;
+        $issue->snooze_baseline = null;
         $issue->save();
     }
 
