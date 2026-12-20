@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Bliptrace\Core\Enums\EndpointType;
 use Bliptrace\Core\Enums\Environment;
+use Bliptrace\Core\Enums\HeartbeatStatus;
 use Bliptrace\Core\Enums\IssueStatus;
 use Bliptrace\Core\Enums\Level;
 use Bliptrace\Core\Enums\ProjectRole;
@@ -19,6 +20,7 @@ dataset('enums', [
     [EndpointType::class],
     [ReportType::class],
     [SupportStatus::class],
+    [HeartbeatStatus::class],
 ]);
 
 it('exposes label() and color() on every case', function (string $enum): void {

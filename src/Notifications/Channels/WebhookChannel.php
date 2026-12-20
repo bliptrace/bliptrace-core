@@ -16,10 +16,11 @@ class WebhookChannel implements NotificationChannel
             return;
         }
 
-        Http::asJson()->post($url, [
+        Http::asJson()->post($url, array_filter([
             'event' => $payload['event'] ?? 'alert',
             'issue' => $payload['issue'] ?? [],
+            'monitor' => $payload['monitor'] ?? null,
             'message' => $payload['message'] ?? '',
-        ]);
+        ], fn ($value) => $value !== null));
     }
 }

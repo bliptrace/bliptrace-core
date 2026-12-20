@@ -16,6 +16,14 @@ All notable changes to `bliptrace/core` will be documented in this file.
 - Issue comments: `issue_comments` table, `IssueComment` model, `AddIssueComment` action.
 - `IssueTimeline` query: first seen, regression, status and assignee changes, and comments,
   newest first.
+- Heartbeat (cron) monitors: `heartbeat_monitors` table, `HeartbeatMonitor` model and
+  `HeartbeatStatus` enum (new, up, down, paused). A job pings its secret token (`RecordHeartbeat`,
+  success or failure); `bliptrace:heartbeats:check` (scheduled every minute) marks Up monitors
+  Down once interval + grace has passed. Actions `SaveHeartbeatMonitor`, `SetHeartbeatPaused`,
+  `RotateHeartbeatToken`. `HeartbeatAlerter` sends `heartbeat_missed`, `heartbeat_failed` and
+  `heartbeat_recovered` to the project's enabled non-spike alert rules, once per outage.
+- PagerDuty: heartbeat outages share a `bliptrace-heartbeat-<uuid>` dedup key and recovery
+  resolves the incident. Webhook payloads include `monitor` for heartbeat events.
 
 ## [0.5.0] - 2026-12-14
 

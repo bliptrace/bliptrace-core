@@ -62,6 +62,11 @@ class Project extends Model implements Auditable
         return $this->hasMany(AlertRule::class);
     }
 
+    public function heartbeatMonitors(): HasMany
+    {
+        return $this->hasMany(HeartbeatMonitor::class);
+    }
+
     /** @return HasMany<Deploy, $this> */
     public function deploys(): HasMany
     {

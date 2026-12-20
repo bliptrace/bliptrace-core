@@ -27,19 +27,30 @@ class PagerDutyChannel implements NotificationChannel
         }
 
         $issue = is_array($payload['issue'] ?? null) ? $payload['issue'] : [];
+        $monitor = is_array($payload['monitor'] ?? null) ? $payload['monitor'] : [];
         $uuid = is_string($issue['uuid'] ?? null) ? $issue['uuid'] : null;
+        $monitorUuid = is_string($monitor['uuid'] ?? null) ? $monitor['uuid'] : null;
+
+        // A heartbeat outage is one incident: missed/failed trigger it, recovered resolves it.
+        $dedupKey = match (true) {
+            $monitorUuid !== null => 'bliptrace-heartbeat-'.$monitorUuid,
+            $uuid !== null => 'bliptrace-issue-'.$uuid,
+            default => null,
+        };
+        $resolve = $monitorUuid !== null && ($payload['event'] ?? null) === 'heartbeat_recovered';
+        $details = $monitor !== [] ? $monitor : $issue;
 
         Http::asJson()->post(self::ENDPOINT, array_filter([
             'routing_key' => $routingKey,
-            'event_action' => 'trigger',
-            'dedup_key' => $uuid === null ? null : 'bliptrace-issue-'.$uuid,
-            'payload' => array_filter([
+            'event_action' => $resolve ? 'resolve' : 'trigger',
+            'dedup_key' => $dedupKey,
+            'payload' => $resolve ? null : array_filter([
                 'summary' => mb_substr((string) ($payload['message'] ?? 'Bliptrace alert'), 0, self::MAX_SUMMARY),
                 'source' => 'bliptrace',
-                'severity' => self::severity($issue['level'] ?? null),
-                'component' => $issue['type'] ?? null,
+                'severity' => $monitor !== [] ? 'error' : self::severity($issue['level'] ?? null),
+                'component' => $monitor['name'] ?? $issue['type'] ?? null,
                 'class' => $payload['event'] ?? null,
-                'custom_details' => $issue === [] ? null : $issue,
+                'custom_details' => $details === [] ? null : $details,
             ], fn ($value) => $value !== null),
         ], fn ($value) => $value !== null));
     }
