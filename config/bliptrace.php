@@ -29,7 +29,8 @@ return [
         'support_provider' => null,
         'report_generator' => null,
         'notifier' => null,
-        'host_resolver' => null,   // implements Bliptrace\Core\Uptime\HostResolver (uptime SSRF guard)
+        'host_resolver' => null,
+        'tracker_registry' => null, // Bliptrace\Core\Trackers\TrackerRegistry (GitHub + Jira drivers)   // implements Bliptrace\Core\Uptime\HostResolver (uptime SSRF guard)
     ],
 
     // Default retention in days for the shared tier (illustrative — set during pricing).
@@ -75,6 +76,13 @@ return [
         'token' => env('BLIPTRACE_G8DESK_TOKEN'),
         'organization' => env('BLIPTRACE_G8DESK_ORG'),
         'product' => env('BLIPTRACE_G8DESK_PRODUCT'),
+    ],
+
+    // Issue tracker sync (GitHub Issues, Jira Cloud). Credentials are per project,
+    // encrypted in tracker_connections; only the GitHub API base is configurable here
+    // (GitHub Enterprise Server: https://ghe.example.com/api/v3).
+    'trackers' => [
+        'github_api_url' => env('BLIPTRACE_GITHUB_API_URL', 'https://api.github.com'),
     ],
 
     // Occurrences live in Postgres, partitioned monthly. bliptrace:occurrences:maintain

@@ -12,6 +12,7 @@ use Bliptrace\Core\Contracts\Scrubber;
 use Bliptrace\Core\Grouping\GroupingRuleMatcher;
 use Bliptrace\Core\Models\GroupingRule;
 use Bliptrace\Core\Models\Issue;
+use Bliptrace\Core\Trackers\AutoCreateTrackerTickets;
 use Carbon\CarbonImmutable;
 
 /**
@@ -29,6 +30,7 @@ class RecordOccurrence
         private readonly OccurrenceWriter $occurrences,
         private readonly AlertDispatcher $alerts,
         private readonly GroupingRuleMatcher $grouping,
+        private readonly AutoCreateTrackerTickets $autoTickets,
     ) {}
 
     /** @param array<string,mixed> $envelope */
@@ -75,6 +77,10 @@ class RecordOccurrence
             $issue->wasRecentlyCreated,
             $issue->justRegressed,
         );
+
+        if ($issue->wasRecentlyCreated) {
+            ($this->autoTickets)($issue);
+        }
 
         return $issue;
     }

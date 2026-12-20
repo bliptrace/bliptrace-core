@@ -42,6 +42,7 @@ use Bliptrace\Core\Isolation\DefaultTenantConnectionResolver;
 use Bliptrace\Core\Metrics\EloquentMetricStore;
 use Bliptrace\Core\Models\Account;
 use Bliptrace\Core\Models\Entitlement;
+use Bliptrace\Core\Models\Issue;
 use Bliptrace\Core\Models\Project;
 use Bliptrace\Core\Notifications\ChannelNotifier;
 use Bliptrace\Core\Notifications\Channels\DiscordChannel;
@@ -51,6 +52,7 @@ use Bliptrace\Core\Notifications\Channels\SlackChannel;
 use Bliptrace\Core\Notifications\Channels\TeamsChannel;
 use Bliptrace\Core\Notifications\Channels\TelegramChannel;
 use Bliptrace\Core\Notifications\Channels\WebhookChannel;
+use Bliptrace\Core\Observers\IssueTrackerObserver;
 use Bliptrace\Core\Observers\ProjectObserver;
 use Bliptrace\Core\Observers\QuotaSyncObserver;
 use Bliptrace\Core\Privacy\PiiProtectionScrubber;
@@ -59,6 +61,9 @@ use Bliptrace\Core\Rum\EloquentRumStore;
 use Bliptrace\Core\Stores\EloquentIssueStore;
 use Bliptrace\Core\Stores\PostgresOccurrenceStore;
 use Bliptrace\Core\Support\G8DeskSupportProvider;
+use Bliptrace\Core\Trackers\GitHubIssueTracker;
+use Bliptrace\Core\Trackers\JiraIssueTracker;
+use Bliptrace\Core\Trackers\TrackerRegistry;
 use Bliptrace\Core\Uptime\DnsHostResolver;
 use Bliptrace\Core\Uptime\HostResolver;
 use Illuminate\Console\Scheduling\Schedule;
@@ -106,6 +111,13 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             fn () => G8DeskSupportProvider::fromConfig((array) config('bliptrace.g8desk', [])),
         );
 
+        // Issue tracker sync (GitHub Issues, Jira Cloud). Tests bind a TrackerRegistry
+        // of ArrayIssueTracker instead.
+        $this->bindDriver(TrackerRegistry::class, 'tracker_registry', fn () => new TrackerRegistry([
+            'github' => new GitHubIssueTracker((string) config('bliptrace.trackers.github_api_url', 'https://api.github.com')),
+            'jira' => new JiraIssueTracker,
+        ]));
+
         $this->app->singleton(
             AlertDispatcher::class,
             fn ($app) => new AlertDispatcher(
@@ -121,6 +133,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
         Project::observe(ProjectObserver::class);
         Account::observe(QuotaSyncObserver::class);
         Entitlement::observe(QuotaSyncObserver::class);
+        Issue::observe(IssueTrackerObserver::class);
 
         // Occurrence partitions + retention, daily, wherever the host app runs its scheduler.
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {

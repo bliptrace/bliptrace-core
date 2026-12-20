@@ -76,6 +76,11 @@ class Issue extends Model implements Auditable
         return $this->hasMany(SupportLink::class);
     }
 
+    public function trackerLinks(): HasMany
+    {
+        return $this->hasMany(TrackerLink::class);
+    }
+
     public function incidents(): HasMany
     {
         return $this->hasMany(Incident::class);

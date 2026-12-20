@@ -42,6 +42,11 @@ class Project extends Model implements Auditable
         return $this->hasMany(Issue::class);
     }
 
+    public function trackerConnections(): HasMany
+    {
+        return $this->hasMany(TrackerConnection::class);
+    }
+
     public function binding(): HasOne
     {
         return $this->hasOne(ProjectBinding::class);
