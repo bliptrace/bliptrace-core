@@ -30,7 +30,8 @@ return [
         'report_generator' => null,
         'notifier' => null,
         'host_resolver' => null,
-        'tracker_registry' => null, // Bliptrace\Core\Trackers\TrackerRegistry (GitHub + Jira drivers)   // implements Bliptrace\Core\Uptime\HostResolver (uptime SSRF guard)
+        'issue_explainer' => null,  // implements Bliptrace\Core\Contracts\IssueExplainer (default: Anthropic)
+        'tracker_registry' => null, // Bliptrace\Core\Trackers\TrackerRegistry (GitHub, Jira and Linear drivers)   // implements Bliptrace\Core\Uptime\HostResolver (uptime SSRF guard)
     ],
 
     // Default retention in days for the shared tier (illustrative — set during pricing).
@@ -78,11 +79,29 @@ return [
         'product' => env('BLIPTRACE_G8DESK_PRODUCT'),
     ],
 
-    // Issue tracker sync (GitHub Issues, Jira Cloud). Credentials are per project,
-    // encrypted in tracker_connections; only the GitHub API base is configurable here
-    // (GitHub Enterprise Server: https://ghe.example.com/api/v3).
+    // AI explanations of issues ("Explain this issue"). Off unless switched on here
+    // AND opted in per account by an owner, because issue context goes to a
+    // third-party model provider. Only the scrubbed exception, top frames, release,
+    // environment and counts are sent. The API key stays in .env.
+    'ai' => [
+        'enabled' => (bool) env('BLIPTRACE_AI_ENABLED', false),
+        'api_key' => env('ANTHROPIC_API_KEY'),
+        'model' => env('BLIPTRACE_AI_MODEL', 'claude-sonnet-5-5'),
+        'effort' => env('BLIPTRACE_AI_EFFORT', 'medium'),
+        // Server-side refusal fallback ("default"), or empty to send none.
+        'fallbacks' => env('BLIPTRACE_AI_FALLBACKS', 'default'),
+        'api_url' => env('BLIPTRACE_AI_API_URL', 'https://api.anthropic.com/v1/messages'),
+        'timeout' => (int) env('BLIPTRACE_AI_TIMEOUT', 60),
+        'max_frames' => 15,
+        'per_account_per_hour' => (int) env('BLIPTRACE_AI_PER_ACCOUNT_PER_HOUR', 20),
+    ],
+
+    // Issue tracker sync (GitHub Issues, Jira Cloud, Linear). Credentials are per
+    // project, encrypted in tracker_connections; only the API bases are configurable
+    // here (GitHub Enterprise Server: https://ghe.example.com/api/v3).
     'trackers' => [
         'github_api_url' => env('BLIPTRACE_GITHUB_API_URL', 'https://api.github.com'),
+        'linear_api_url' => env('BLIPTRACE_LINEAR_API_URL', 'https://api.linear.app/graphql'),
     ],
 
     // Occurrences live in Postgres, partitioned monthly. bliptrace:occurrences:maintain

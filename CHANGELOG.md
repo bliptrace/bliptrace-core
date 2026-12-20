@@ -5,6 +5,22 @@ All notable changes to `bliptrace/core` will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Linear two-way issue sync (`TrackerProvider::Linear`, `LinearIssueTracker`): GraphQL API with a
+  personal API key, settings `team_key`. Tickets are stored by identifier (ENG-123); close moves the
+  issue to the team's first `completed` workflow state, reopen to its first `unstarted` (else
+  `backlog`) state. Inbound Issue webhooks are verified with the `Linear-Signature` HMAC and a
+  5-minute `webhookTimestamp` window, and only workflow-state changes in the connected team count.
+  `bliptrace.trackers.linear_api_url` is configurable.
+- AI explanations of issues (off by default, `BLIPTRACE_AI_ENABLED`): `ExplainIssue` asks the
+  `IssueExplainer` driver (default `AnthropicIssueExplainer`, Claude Messages API with structured
+  output and server-side refusal fallback; `ArrayIssueExplainer` for tests) for a summary, likely
+  cause and suggested fix, and stores it on the issue (`ai_explanation`, `ai_explained_at`). Only
+  the scrubbed exception type and message, top frames (file, line, function), release,
+  environment, level and counts are sent; never request data, headers, breadcrumbs or user data.
+  Each account must opt in (`SetAccountAi`, `accounts.ai_enabled_at`), and calls are limited per
+  account per hour (`bliptrace.ai.per_account_per_hour`, default 20). Config under `bliptrace.ai`;
+  the API key is `ANTHROPIC_API_KEY`. `EntitlementGate` answers `ai_explain` from the Business
+  (custom MCP) unlock.
 - Logs. New append-only `log_records` table, range-partitioned monthly on `logged_at` like
   `occurrences`, written by the Go ingest API (`POST /v1/logs`, already scrubbed) and read
   through `Logs\LogStore` (`search()` by time window, level, substring, attribute key=value,

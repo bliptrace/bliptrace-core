@@ -9,7 +9,7 @@ use Bliptrace\Core\Models\Project;
 use Bliptrace\Core\Models\TrackerConnection;
 
 /**
- * Connect a project to GitHub or Jira, or update the connection. One connection per
+ * Connect a project to GitHub, Jira or Linear, or update the connection. One connection per
  * provider per project. A blank credential keeps the stored one, so an admin can
  * edit settings without re-entering the token (which the UI never shows back).
  */
@@ -18,11 +18,13 @@ class SaveTrackerConnection
     public const SETTINGS = [
         'github' => ['owner', 'repo'],
         'jira' => ['site_url', 'project_key', 'issue_type'],
+        'linear' => ['team_key'],
     ];
 
     public const CREDENTIALS = [
         'github' => ['token'],
         'jira' => ['email', 'api_token'],
+        'linear' => ['api_key'],
     ];
 
     /**
@@ -51,6 +53,9 @@ class SaveTrackerConnection
         if ($provider === TrackerProvider::Jira) {
             $cleanSettings['site_url'] = rtrim($cleanSettings['site_url'], '/');
             $cleanSettings['project_key'] = strtoupper($cleanSettings['project_key']);
+        }
+        if ($provider === TrackerProvider::Linear) {
+            $cleanSettings['team_key'] = strtoupper($cleanSettings['team_key']);
         }
 
         $stored = $connection->exists ? (array) $connection->credentials : [];

@@ -9,7 +9,7 @@ use Bliptrace\Core\Trackers\TrackerTicket;
 use Bliptrace\Core\Trackers\TrackerWebhook;
 
 /**
- * One external issue tracker (GitHub Issues, Jira Cloud). Drivers talk HTTP; they
+ * One external issue tracker (GitHub Issues, Jira Cloud, Linear). Drivers talk HTTP; they
  * never see unscrubbed data: callers pass a title and body already through the
  * Scrubber. Every failure is a TrackerException with a message safe to show a user.
  */

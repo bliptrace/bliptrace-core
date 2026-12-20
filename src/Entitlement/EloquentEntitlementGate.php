@@ -26,6 +26,8 @@ class EloquentEntitlementGate implements EntitlementGate
         return match ($capability) {
             'custom_api' => (bool) $entitlement->custom_api,
             'custom_mcp' => (bool) $entitlement->custom_mcp,
+            // AI issue explanations are a Business feature, which is the custom MCP unlock.
+            'ai_explain' => (bool) $entitlement->custom_mcp,
             default => false,
         };
     }
