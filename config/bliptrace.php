@@ -92,6 +92,14 @@ return [
         'retention_days' => (int) env('BLIPTRACE_OCCURRENCES_RETENTION_DAYS', 14),
     ],
 
+    // Log records (POST /v1/logs on the ingest API), partitioned monthly like
+    // occurrences. bliptrace:logs:maintain (daily) removes records older than
+    // retention_days; one value for every account. max_page caps one Logs page read.
+    'logs' => [
+        'retention_days' => (int) env('BLIPTRACE_LOGS_RETENTION_DAYS', 14),
+        'max_page' => 500,
+    ],
+
     // Fair-use event quotas + spike protection (enforced by the Go ingest API, which
     // reads the effective values from account_quotas, kept in step by
     // bliptrace:quotas:check). Off by default: while off, nothing is limited.

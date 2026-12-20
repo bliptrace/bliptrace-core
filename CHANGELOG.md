@@ -5,6 +5,13 @@ All notable changes to `bliptrace/core` will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Logs. New append-only `log_records` table, range-partitioned monthly on `logged_at` like
+  `occurrences`, written by the Go ingest API (`POST /v1/logs`, already scrubbed) and read
+  through `Logs\LogStore` (`search()` by time window, level, substring, attribute key=value,
+  trace/request id; `find()`; `levelCounts()`), returning `Logs\LogRecord` values.
+  `bliptrace:logs:maintain` (scheduled daily) keeps two months of partitions ahead and removes
+  records older than `bliptrace.logs.retention_days` (default 14, one value for every account).
+  `PurgeProject` also deletes a project's log records.
 - JavaScript source maps. `UploadSourceMapFile` stores a source map or minified file per project
   and release on a private disk (`bliptrace.source_maps.disk`, 40 MB and 500 files per release
   by default) in the new `source_map_files` table (`SourceMapFile`, `SourceFileKind`); a map is
