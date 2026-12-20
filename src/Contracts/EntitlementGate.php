@@ -10,7 +10,7 @@ namespace Bliptrace\Core\Contracts;
  */
 interface EntitlementGate
 {
-    /** @param 'custom_api'|'custom_mcp' $capability */
+    /** @param 'custom_api'|'custom_mcp'|'ai_explain' $capability */
     public function allows(int $accountId, string $capability): bool;
 
     /** Remaining seats for the account (1 free owner seat by default). */
