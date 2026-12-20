@@ -60,7 +60,12 @@ class AlertDispatcher
                 'event' => $event,
                 'message' => $this->message($event, $issue, $conditions),
                 'target' => $rule->target,
-                'issue' => ['uuid' => $issue->uuid, 'type' => $issue->type],
+                'issue' => array_filter([
+                    'uuid' => $issue->uuid,
+                    'type' => $issue->type,
+                    'level' => $issue->level?->value,
+                    'environment' => $issue->environment,
+                ], fn ($value) => $value !== null),
             ]);
 
             $firedEvent ??= $event;

@@ -8,7 +8,8 @@ use Bliptrace\Core\Contracts\Notifier;
 use InvalidArgumentException;
 
 /**
- * Multi-channel alert dispatch (spec §7): email / Slack / Telegram / webhook.
+ * Multi-channel alert dispatch (spec §7): email / Slack / Telegram / webhook,
+ * plus Discord, Microsoft Teams (Workflows) and PagerDuty (Events API v2).
  * Channels are pluggable via the constructor map.
  */
 class ChannelNotifier implements Notifier

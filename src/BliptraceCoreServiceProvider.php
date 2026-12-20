@@ -38,8 +38,11 @@ use Bliptrace\Core\Isolation\DefaultTenantConnectionResolver;
 use Bliptrace\Core\Metrics\EloquentMetricStore;
 use Bliptrace\Core\Models\Project;
 use Bliptrace\Core\Notifications\ChannelNotifier;
+use Bliptrace\Core\Notifications\Channels\DiscordChannel;
 use Bliptrace\Core\Notifications\Channels\MailChannel;
+use Bliptrace\Core\Notifications\Channels\PagerDutyChannel;
 use Bliptrace\Core\Notifications\Channels\SlackChannel;
+use Bliptrace\Core\Notifications\Channels\TeamsChannel;
 use Bliptrace\Core\Notifications\Channels\TelegramChannel;
 use Bliptrace\Core\Notifications\Channels\WebhookChannel;
 use Bliptrace\Core\Observers\ProjectObserver;
@@ -172,6 +175,9 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             'slack' => new SlackChannel,
             'telegram' => new TelegramChannel,
             'webhook' => new WebhookChannel,
+            'discord' => new DiscordChannel,
+            'teams' => new TeamsChannel,
+            'pagerduty' => new PagerDutyChannel,
         ]));
     }
 }
