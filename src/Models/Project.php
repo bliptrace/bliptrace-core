@@ -73,6 +73,12 @@ class Project extends Model implements Auditable
         return $this->hasMany(UptimeMonitor::class);
     }
 
+    /** @return HasMany<StatusPage, $this> */
+    public function statusPages(): HasMany
+    {
+        return $this->hasMany(StatusPage::class);
+    }
+
     /** @return HasMany<Deploy, $this> */
     public function deploys(): HasMany
     {

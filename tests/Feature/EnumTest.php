@@ -9,6 +9,8 @@ use Bliptrace\Core\Enums\IssueStatus;
 use Bliptrace\Core\Enums\Level;
 use Bliptrace\Core\Enums\ProjectRole;
 use Bliptrace\Core\Enums\ReportType;
+use Bliptrace\Core\Enums\StatusIncidentStatus;
+use Bliptrace\Core\Enums\StatusLevel;
 use Bliptrace\Core\Enums\SupportStatus;
 use CleaniqueCoders\Traitify\Contracts\Enum;
 
@@ -21,6 +23,8 @@ dataset('enums', [
     [ReportType::class],
     [SupportStatus::class],
     [HeartbeatStatus::class],
+    [StatusLevel::class],
+    [StatusIncidentStatus::class],
 ]);
 
 it('exposes label() and color() on every case', function (string $enum): void {

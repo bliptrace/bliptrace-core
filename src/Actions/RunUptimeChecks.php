@@ -8,6 +8,7 @@ use Bliptrace\Core\Alerting\UptimeAlerter;
 use Bliptrace\Core\Enums\UptimeStatus;
 use Bliptrace\Core\Exceptions\UnsafeUrlException;
 use Bliptrace\Core\Models\UptimeMonitor;
+use Bliptrace\Core\StatusPages\MonitorHistory;
 use Bliptrace\Core\Uptime\UrlGuard;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -25,6 +26,7 @@ class RunUptimeChecks
     public function __construct(
         private readonly UrlGuard $guard,
         private readonly UptimeAlerter $alerter,
+        private readonly MonitorHistory $history,
     ) {}
 
     /** @return array{checked: int, down: int, recovered: int} */
@@ -84,6 +86,7 @@ class RunUptimeChecks
         }
 
         $monitor->save();
+        $this->history->record($monitor, ! $healthy);
 
         if ($event !== null) {
             $this->alerter->send($monitor, $event);
