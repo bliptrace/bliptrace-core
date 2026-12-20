@@ -33,6 +33,14 @@ it('allows custom_api when unlocked + flagged', function (): void {
         ->and(app(EntitlementGate::class)->allows($account->id, 'custom_mcp'))->toBeFalse();
 });
 
+it('allows AI explanations only with the Business (custom MCP) unlock', function (): void {
+    $gate = app(EntitlementGate::class);
+
+    expect($gate->allows(account()->id, 'ai_explain'))->toBeFalse()
+        ->and($gate->allows(account(['custom_api' => true, 'granted_at' => now()])->id, 'ai_explain'))->toBeFalse()
+        ->and($gate->allows(account(['custom_mcp' => true, 'granted_at' => now()])->id, 'ai_explain'))->toBeTrue();
+});
+
 it('counts seats remaining (owner seat is free)', function (): void {
     $account = account(['seats' => 2]);
     $project = $account->projects()->create(['name' => 'P']);

@@ -19,7 +19,8 @@ All notable changes to `bliptrace/core` will be documented in this file.
   environment, level and counts are sent; never request data, headers, breadcrumbs or user data.
   Each account must opt in (`SetAccountAi`, `accounts.ai_enabled_at`), and calls are limited per
   account per hour (`bliptrace.ai.per_account_per_hour`, default 20). Config under `bliptrace.ai`;
-  the API key is `ANTHROPIC_API_KEY`.
+  the API key is `ANTHROPIC_API_KEY`. `EntitlementGate` answers `ai_explain` from the Business
+  (custom MCP) unlock.
 - JavaScript source maps. `UploadSourceMapFile` stores a source map or minified file per project
   and release on a private disk (`bliptrace.source_maps.disk`, 40 MB and 500 files per release
   by default) in the new `source_map_files` table (`SourceMapFile`, `SourceFileKind`); a map is
