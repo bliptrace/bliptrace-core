@@ -10,6 +10,7 @@ use Bliptrace\Core\Contracts\IssueStore;
 use Bliptrace\Core\Contracts\OccurrenceWriter;
 use Bliptrace\Core\Contracts\Scrubber;
 use Bliptrace\Core\Models\Issue;
+use Bliptrace\Core\Trackers\AutoCreateTrackerTickets;
 use Carbon\CarbonImmutable;
 
 /**
@@ -25,6 +26,7 @@ class RecordOccurrence
         private readonly IssueStore $issues,
         private readonly OccurrenceWriter $occurrences,
         private readonly AlertDispatcher $alerts,
+        private readonly AutoCreateTrackerTickets $autoTickets,
     ) {}
 
     /** @param array<string,mixed> $envelope */
@@ -61,6 +63,10 @@ class RecordOccurrence
             $issue->wasRecentlyCreated,
             $issue->justRegressed,
         );
+
+        if ($issue->wasRecentlyCreated) {
+            ($this->autoTickets)($issue);
+        }
 
         return $issue;
     }
