@@ -14,12 +14,14 @@ enum TrackerProvider: string implements Enum
 
     case GitHub = 'github';
     case Jira = 'jira';
+    case Linear = 'linear';
 
     public function label(): string
     {
         return match ($this) {
             self::GitHub => 'GitHub Issues',
             self::Jira => 'Jira Cloud',
+            self::Linear => 'Linear',
         };
     }
 
@@ -28,6 +30,7 @@ enum TrackerProvider: string implements Enum
         return match ($this) {
             self::GitHub => 'Open GitHub issues from Bliptrace issues and keep their open/closed state in sync.',
             self::Jira => 'Open Jira Cloud issues from Bliptrace issues and keep their status in sync.',
+            self::Linear => 'Open Linear issues from Bliptrace issues and keep their workflow state in sync.',
         };
     }
 
@@ -36,6 +39,7 @@ enum TrackerProvider: string implements Enum
         return match ($this) {
             self::GitHub => 'zinc',
             self::Jira => 'blue',
+            self::Linear => 'violet',
         };
     }
 }

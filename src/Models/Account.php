@@ -8,12 +8,22 @@ use Bliptrace\Core\Concerns\HasDualKey;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property Carbon|null $ai_enabled_at when an owner opted in to AI explanations
+ * @property int|null $ai_enabled_by
+ */
 class Account extends Model
 {
     use HasDualKey;
 
     protected $guarded = [];
+
+    protected function casts(): array
+    {
+        return ['ai_enabled_at' => 'datetime', 'ai_enabled_by' => 'integer'];
+    }
 
     public function entitlement(): HasOne
     {

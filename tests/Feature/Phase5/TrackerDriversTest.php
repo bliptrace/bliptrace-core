@@ -6,6 +6,7 @@ use Bliptrace\Core\Enums\TrackerProvider;
 use Bliptrace\Core\Models\TrackerConnection;
 use Bliptrace\Core\Trackers\GitHubIssueTracker;
 use Bliptrace\Core\Trackers\JiraIssueTracker;
+use Bliptrace\Core\Trackers\LinearIssueTracker;
 use Bliptrace\Core\Trackers\Signature;
 use Bliptrace\Core\Trackers\TrackerException;
 use Illuminate\Http\Client\Request;
@@ -109,4 +110,90 @@ it('reads Jira status-category changes for the connected project only', function
     $body = $payload('OPS-42', 'done');
     expect($jira->verifyWebhook($c, ['x-hub-signature' => Signature::sign('whsec', $body)], $body))->toBeTrue()
         ->and($jira->verifyWebhook($c, ['x-hub-signature' => 'sha256=nope'], $body))->toBeFalse();
+});
+
+function linearConnection(): TrackerConnection
+{
+    return connectionFor(TrackerProvider::Linear, ['team_key' => 'ENG'], ['api_key' => 'lin_api_key']);
+}
+
+it('creates Linear issues in the configured team', function (): void {
+    Http::fake(['api.linear.app/graphql' => Http::sequence()
+        ->push(['data' => ['teams' => ['nodes' => [['id' => 'team-1']]]]])
+        ->push(['data' => ['issueCreate' => ['success' => true, 'issue' => ['identifier' => 'ENG-12', 'url' => 'https://linear.app/acme/issue/ENG-12/x']]]]),
+    ]);
+
+    $ticket = (new LinearIssueTracker)->createTicket(linearConnection(), 'Title', 'Body');
+
+    expect($ticket->externalId)->toBe('ENG-12')->and($ticket->url)->toBe('https://linear.app/acme/issue/ENG-12/x');
+    Http::assertSent(fn (Request $r) => $r->hasHeader('Authorization', 'lin_api_key') && ($r['variables']['key'] ?? null) === 'ENG');
+    Http::assertSent(fn (Request $r) => ($r['variables']['input'] ?? null) === ['teamId' => 'team-1', 'title' => 'Title', 'description' => 'Body']);
+});
+
+it('closes and reopens Linear issues through the team workflow state types', function (): void {
+    $states = ['data' => ['team' => ['states' => ['nodes' => [
+        ['id' => 's-done-2', 'type' => 'completed', 'position' => 5],
+        ['id' => 's-todo', 'type' => 'unstarted', 'position' => 1],
+        ['id' => 's-done', 'type' => 'completed', 'position' => 4],
+        ['id' => 's-back', 'type' => 'backlog', 'position' => 0],
+    ]]]]];
+    $team = ['data' => ['teams' => ['nodes' => [['id' => 'team-1']]]]];
+    $ok = ['data' => ['issueUpdate' => ['success' => true]]];
+    Http::fake(['api.linear.app/graphql' => Http::sequence()->push($team)->push($states)->push($ok)->push($team)->push($states)->push($ok)]);
+    $linear = new LinearIssueTracker;
+
+    $linear->setClosed(linearConnection(), 'ENG-12', true);
+    $linear->setClosed(linearConnection(), 'ENG-12', false);
+
+    $updates = collect(Http::recorded())->map(fn ($pair) => $pair[0]['variables'] ?? [])->filter(fn ($v) => isset($v['input']['stateId']))->values();
+    expect($updates->pluck('input.stateId')->all())->toBe(['s-done', 's-todo'])
+        ->and($updates->pluck('id')->all())->toBe(['ENG-12', 'ENG-12']);
+});
+
+it('turns Linear errors into safe messages', function (): void {
+    Http::fake(['api.linear.app/graphql' => Http::response(['errors' => [['message' => 'x', 'extensions' => ['code' => 'AUTHENTICATION_ERROR']]]], 400)]);
+
+    (new LinearIssueTracker)->test(linearConnection());
+})->throws(TrackerException::class, 'Linear rejected the API key.');
+
+it('refuses a Linear team the key cannot see', function (): void {
+    Http::fake(['api.linear.app/graphql' => Http::response(['data' => ['teams' => ['nodes' => []]]])]);
+
+    (new LinearIssueTracker)->test(linearConnection());
+})->throws(TrackerException::class, 'Linear team ENG not found');
+
+it('reads Linear workflow-state changes for the connected team only', function (): void {
+    $c = linearConnection();
+    $linear = new LinearIssueTracker;
+    $payload = fn (string $identifier, string $type, array $updatedFrom = ['stateId' => 'old']) => json_encode([
+        'action' => 'update', 'type' => 'Issue', 'updatedFrom' => $updatedFrom,
+        'data' => ['identifier' => $identifier, 'state' => ['type' => $type]],
+        'webhookTimestamp' => now()->getTimestampMs(),
+    ]);
+
+    $closed = $linear->parseWebhook($c, ['linear-delivery' => 'd1'], $payload('ENG-12', 'completed'));
+    expect($closed?->closed)->toBeTrue()->and($closed?->externalId)->toBe('ENG-12')->and($closed?->deliveryId)->toBe('d1')
+        ->and($linear->parseWebhook($c, [], $payload('ENG-12', 'canceled'))?->closed)->toBeTrue()
+        ->and($linear->parseWebhook($c, [], $payload('ENG-12', 'started'))?->closed)->toBeFalse()
+        ->and($linear->parseWebhook($c, [], $payload('OPS-1', 'completed')))->toBeNull()
+        ->and($linear->parseWebhook($c, [], $payload('ENG-12', 'completed', ['title' => 'old'])))->toBeNull();
+
+    // Without an identifier, it is built from the team key and number.
+    $noIdentifier = json_encode(['action' => 'update', 'type' => 'Issue', 'updatedFrom' => ['stateId' => 'x'],
+        'data' => ['number' => 7, 'team' => ['key' => 'ENG'], 'state' => ['type' => 'completed']]]);
+    expect($linear->parseWebhook($c, [], $noIdentifier)?->externalId)->toBe('ENG-7');
+});
+
+it('verifies the Linear signature and refuses stale deliveries', function (): void {
+    $c = linearConnection();
+    $linear = new LinearIssueTracker;
+    $body = fn (int $ms) => json_encode(['action' => 'update', 'type' => 'Issue', 'webhookTimestamp' => $ms]);
+
+    $fresh = $body(now()->getTimestampMs());
+    $stale = $body(now()->subMinutes(10)->getTimestampMs());
+
+    expect($linear->verifyWebhook($c, ['linear-signature' => hash_hmac('sha256', $fresh, 'whsec')], $fresh))->toBeTrue()
+        ->and($linear->verifyWebhook($c, ['linear-signature' => hash_hmac('sha256', $fresh, 'other')], $fresh))->toBeFalse()
+        ->and($linear->verifyWebhook($c, [], $fresh))->toBeFalse()
+        ->and($linear->verifyWebhook($c, ['linear-signature' => hash_hmac('sha256', $stale, 'whsec')], $stale))->toBeFalse();
 });

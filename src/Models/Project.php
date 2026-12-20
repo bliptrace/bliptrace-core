@@ -27,6 +27,7 @@ class Project extends Model implements Auditable
 
     protected $guarded = [];
 
+    /** @return BelongsTo<Account, $this> */
     public function account(): BelongsTo
     {
         return $this->belongsTo(Account::class);

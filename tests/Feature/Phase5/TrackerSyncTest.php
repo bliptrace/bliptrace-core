@@ -33,7 +33,7 @@ uses(RefreshDatabase::class);
 beforeEach(function (): void {
     config()->set('app.key', 'base64:'.base64_encode(str_repeat('k', 32)));
     $this->tracker = new ArrayIssueTracker;
-    app()->instance(TrackerRegistry::class, new TrackerRegistry(['github' => $this->tracker, 'jira' => $this->tracker]));
+    app()->instance(TrackerRegistry::class, new TrackerRegistry(['github' => $this->tracker, 'jira' => $this->tracker, 'linear' => $this->tracker]));
 });
 
 function trackerProject(string $name = 'P'): Project
@@ -233,4 +233,14 @@ it('auto-creates tickets for new issues that match the filter', function (): voi
         'environment' => 'production', 'runtime' => ['name' => 'php'], 'exception' => ['type' => 'ProdError', 'message' => 'y'],
     ]);
     Bus::assertDispatchedTimes(CreateTrackerTicketJob::class, 1);
+});
+
+it('saves a Linear connection with an upper-cased team key and an encrypted API key', function (): void {
+    $connection = app(SaveTrackerConnection::class)(trackerProject(), TrackerProvider::Linear, ['team_key' => ' eng '], ['api_key' => 'lin_api_secret']);
+
+    $raw = DB::table('tracker_connections')->where('id', $connection->id)->first();
+    expect($connection->setting('team_key'))->toBe('ENG')
+        ->and($connection->credential('api_key'))->toBe('lin_api_secret')
+        ->and($raw->credentials)->not->toContain('lin_api_secret')
+        ->and(TrackerProvider::Linear->label())->toBe('Linear');
 });

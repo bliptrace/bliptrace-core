@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bliptrace\Core\Models;
 
+use Bliptrace\Core\Ai\IssueExplanation;
 use Bliptrace\Core\Concerns\HasDualKey;
 use Bliptrace\Core\Enums\IssueStatus;
 use Bliptrace\Core\Enums\Level;
@@ -35,6 +36,8 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @property Carbon|null $snoozed_until
  * @property int|null $snooze_threshold
  * @property int|null $snooze_baseline
+ * @property array<string,string>|null $ai_explanation
+ * @property Carbon|null $ai_explained_at
  * @property-read Project $project
  */
 class Issue extends Model implements Auditable
@@ -63,6 +66,8 @@ class Issue extends Model implements Auditable
             'snooze_threshold' => 'integer',
             'snooze_baseline' => 'integer',
             'occurrences_count' => 'integer',
+            'ai_explanation' => 'array',
+            'ai_explained_at' => 'datetime',
         ];
     }
 
@@ -96,5 +101,11 @@ class Issue extends Model implements Auditable
     {
         return $this->status === IssueStatus::Muted
             && ($this->snoozed_until !== null || $this->snooze_threshold !== null);
+    }
+
+    /** The stored AI explanation, or null when none has been made. */
+    public function aiExplanation(): ?IssueExplanation
+    {
+        return is_array($this->ai_explanation) ? IssueExplanation::fromArray($this->ai_explanation) : null;
     }
 }

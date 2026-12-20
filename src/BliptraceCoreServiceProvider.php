@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bliptrace\Core;
 
 use Bliptrace\Core\Actions\GrantCapability;
+use Bliptrace\Core\Ai\AnthropicIssueExplainer;
 use Bliptrace\Core\Alerting\AlertDispatcher;
 use Bliptrace\Core\Apm\EloquentApmStore;
 use Bliptrace\Core\Billing\ManualBillingProvider;
@@ -19,6 +20,7 @@ use Bliptrace\Core\Contracts\BillingProvider;
 use Bliptrace\Core\Contracts\EndpointResolver;
 use Bliptrace\Core\Contracts\EntitlementGate;
 use Bliptrace\Core\Contracts\Fingerprinter;
+use Bliptrace\Core\Contracts\IssueExplainer;
 use Bliptrace\Core\Contracts\IssueStore;
 use Bliptrace\Core\Contracts\MetricStore;
 use Bliptrace\Core\Contracts\Notifier;
@@ -63,6 +65,7 @@ use Bliptrace\Core\Stores\PostgresOccurrenceStore;
 use Bliptrace\Core\Support\G8DeskSupportProvider;
 use Bliptrace\Core\Trackers\GitHubIssueTracker;
 use Bliptrace\Core\Trackers\JiraIssueTracker;
+use Bliptrace\Core\Trackers\LinearIssueTracker;
 use Bliptrace\Core\Trackers\TrackerRegistry;
 use Bliptrace\Core\Uptime\DnsHostResolver;
 use Bliptrace\Core\Uptime\HostResolver;
@@ -111,11 +114,15 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             fn () => G8DeskSupportProvider::fromConfig((array) config('bliptrace.g8desk', [])),
         );
 
-        // Issue tracker sync (GitHub Issues, Jira Cloud). Tests bind a TrackerRegistry
+        // AI explanations. Tests bind ArrayIssueExplainer.
+        $this->bindDriver(IssueExplainer::class, 'issue_explainer', fn () => AnthropicIssueExplainer::fromConfig((array) config('bliptrace.ai', [])));
+
+        // Issue tracker sync (GitHub Issues, Jira Cloud, Linear). Tests bind a TrackerRegistry
         // of ArrayIssueTracker instead.
         $this->bindDriver(TrackerRegistry::class, 'tracker_registry', fn () => new TrackerRegistry([
             'github' => new GitHubIssueTracker((string) config('bliptrace.trackers.github_api_url', 'https://api.github.com')),
             'jira' => new JiraIssueTracker,
+            'linear' => new LinearIssueTracker((string) config('bliptrace.trackers.linear_api_url', 'https://api.linear.app/graphql')),
         ]));
 
         $this->app->singleton(
