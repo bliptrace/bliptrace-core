@@ -117,4 +117,16 @@ return [
         // How many recent occurrences (last 7 days) the preview scans.
         'preview_limit' => 500,
     ],
+
+    // JavaScript source maps, uploaded per release through the Integration API and
+    // applied when a stack trace is viewed. Stored on a private disk.
+    'source_maps' => [
+        'disk' => env('BLIPTRACE_SOURCE_MAPS_DISK', 'local'),
+        'max_bytes' => (int) env('BLIPTRACE_SOURCE_MAPS_MAX_BYTES', 40 * 1024 * 1024),
+        'max_files_per_release' => 500,
+        // Lines of original source shown either side of a symbolicated frame.
+        'context_lines' => 5,
+        // How long a symbolicated frame stays cached (seconds).
+        'cache_ttl' => 86400,
+    ],
 ];

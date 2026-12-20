@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Bliptrace\Core\Actions;
 
 use Bliptrace\Core\Models\Project;
+use Bliptrace\Core\Models\SourceMapFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Permanently delete a project and every row that references it. Archive first
@@ -42,6 +44,12 @@ class PurgeProject
                     DB::table($table)->where('project_id', $projectId)->whereIn($key, $keys)->delete();
                 }
             } while ($keys->count() === $chunk);
+        }
+
+        // Uploaded source maps: the rows go with the project (FK), the bytes do not.
+        $disks = SourceMapFile::query()->where('project_id', $projectId)->distinct()->pluck('disk');
+        foreach ($disks as $disk) {
+            Storage::disk((string) $disk)->deleteDirectory('bliptrace/source-maps/'.$project->uuid);
         }
 
         $project->forceDelete();
