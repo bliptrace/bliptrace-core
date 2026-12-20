@@ -4,6 +4,14 @@ All notable changes to `bliptrace/core` will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Alert channels `discord` (incoming webhook, mentions disabled), `teams` (Workflows webhook,
+  Adaptive Card) and `pagerduty` (Events API v2, one dedup key per issue so repeat alerts update
+  the same incident; fatal → critical, error → error, warning → warning, else info).
+- Alert payloads carry the issue's `level` and `environment`.
+
+## [0.5.0] - 2026-12-14
+
 ### Changed
 - Spike alerts are windowed: a rule with `threshold` fires when the issue has at least that many
   occurrences in its last `window_minutes` (default 60), then is held back for `cooldown_minutes`
