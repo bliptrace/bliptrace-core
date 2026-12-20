@@ -22,6 +22,7 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @property int|null $max_projects
  * @property int $retention_days
  * @property string|null $isolation_connection
+ * @property int|null $monthly_event_limit
  */
 class Entitlement extends Model implements Auditable
 {
@@ -39,6 +40,7 @@ class Entitlement extends Model implements Auditable
             'seats' => 'integer',
             'max_projects' => 'integer',
             'retention_days' => 'integer',
+            'monthly_event_limit' => 'integer',
         ];
     }
 

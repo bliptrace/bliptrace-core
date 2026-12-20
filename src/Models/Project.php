@@ -94,4 +94,16 @@ class Project extends Model implements Auditable
     {
         return $this->hasMany(Incident::class);
     }
+
+    /** @return HasMany<GroupingRule, $this> */
+    public function groupingRules(): HasMany
+    {
+        return $this->hasMany(GroupingRule::class)->orderBy('position')->orderBy('id');
+    }
+
+    /** @return HasMany<ProjectUsage, $this> */
+    public function usage(): HasMany
+    {
+        return $this->hasMany(ProjectUsage::class);
+    }
 }

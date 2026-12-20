@@ -26,6 +26,12 @@ class Account extends Model
         return $this->hasMany(Project::class);
     }
 
+    /** @return HasOne<AccountQuota, $this> */
+    public function quota(): HasOne
+    {
+        return $this->hasOne(AccountQuota::class);
+    }
+
     public function endpoints(): HasMany
     {
         return $this->hasMany(Endpoint::class);
