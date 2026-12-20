@@ -9,13 +9,16 @@ use Bliptrace\Core\Contracts\Fingerprinter;
 use Bliptrace\Core\Contracts\IssueStore;
 use Bliptrace\Core\Contracts\OccurrenceWriter;
 use Bliptrace\Core\Contracts\Scrubber;
+use Bliptrace\Core\Grouping\GroupingRuleMatcher;
+use Bliptrace\Core\Models\GroupingRule;
 use Bliptrace\Core\Models\Issue;
 use Carbon\CarbonImmutable;
 
 /**
- * Invokable Action: scrub → fingerprint → upsert issue (PG) → record occurrence
- * (CH) → dispatch alerts. This is the building block the app uses and the Go api
- * mirrors. Keeps the whole capture pipeline single-sourced in core.
+ * Invokable Action: scrub → fingerprint → grouping rules → upsert issue (PG) → record
+ * occurrence → dispatch alerts. This is the building block the app uses and the Go api
+ * mirrors. Keeps the whole capture pipeline single-sourced in core. Returns null when a
+ * grouping rule says to ignore the occurrence (nothing is stored).
  */
 class RecordOccurrence
 {
@@ -25,13 +28,24 @@ class RecordOccurrence
         private readonly IssueStore $issues,
         private readonly OccurrenceWriter $occurrences,
         private readonly AlertDispatcher $alerts,
+        private readonly GroupingRuleMatcher $grouping,
     ) {}
 
     /** @param array<string,mixed> $envelope */
-    public function __invoke(int $projectId, array $envelope): Issue
+    public function __invoke(int $projectId, array $envelope): ?Issue
     {
         $envelope = $this->scrubber->scrub($envelope);
         $fingerprint = $this->fingerprinter->fingerprint($projectId, $envelope);
+
+        $rules = GroupingRule::query()->where('project_id', $projectId)->where('enabled', true)
+            ->orderBy('position')->orderBy('id')->get();
+        $rule = $this->grouping->firstMatch($rules, $envelope);
+        if ($rule !== null) {
+            $fingerprint = $this->grouping->fingerprint($rule, $projectId, $fingerprint, $envelope);
+            if ($fingerprint === null) {
+                return null;
+            }
+        }
 
         $exception = $envelope['exception'] ?? [];
         $issue = $this->issues->upsert($projectId, $fingerprint, [

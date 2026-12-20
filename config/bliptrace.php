@@ -83,4 +83,30 @@ return [
     'occurrences' => [
         'retention_days' => (int) env('BLIPTRACE_OCCURRENCES_RETENTION_DAYS', 14),
     ],
+
+    // Fair-use event quotas + spike protection (enforced by the Go ingest API, which
+    // reads the effective values from account_quotas, kept in step by
+    // bliptrace:quotas:check). Off by default: while off, nothing is limited.
+    'quotas' => [
+        'enabled' => (bool) env('BLIPTRACE_QUOTAS_ENABLED', false),
+        // Monthly accepted events per account, by plan. An entitlement's
+        // monthly_event_limit overrides these. null => unlimited.
+        'monthly_events' => [
+            'free' => (int) env('BLIPTRACE_QUOTA_FREE_EVENTS', 50000),
+            'team' => (int) env('BLIPTRACE_QUOTA_TEAM_EVENTS', 500000),
+        ],
+        // Owners are warned once per month at each threshold (percent of the limit).
+        'warn_at_percent' => [80, 100],
+        // Per-project burst cap (events per minute, token bucket on each API node).
+        // A project's spike_limit_per_minute overrides it. 0 => no cap.
+        'spike_per_minute' => (int) env('BLIPTRACE_SPIKE_PER_MINUTE', 1000),
+    ],
+
+    // Custom grouping rules (per project, first match wins).
+    'grouping' => [
+        'max_rules' => 50,
+        'max_pattern_length' => 255,
+        // How many recent occurrences (last 7 days) the preview scans.
+        'preview_limit' => 500,
+    ],
 ];

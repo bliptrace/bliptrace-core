@@ -5,6 +5,23 @@ All notable changes to `bliptrace/core` will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Event quotas (off by default, `BLIPTRACE_QUOTAS_ENABLED`): fair-use monthly ceilings per
+  account (`bliptrace.quotas.monthly_events`: free 50k, team 500k; an entitlement's
+  `monthly_event_limit` overrides) and a per-project spike cap (`bliptrace.quotas.spike_per_minute`,
+  default 1000/min; a project's `spike_limit_per_minute` overrides). Effective values are
+  written to the new `account_quotas` table (`SyncAccountQuota`, on account/entitlement save and
+  hourly), which the Go ingest API reads with the ingest key. The API upserts monthly counters
+  into the new `project_usage` table (accepted, dropped_quota, dropped_spike, ignored).
+  `QuotaUsage` reads them; `bliptrace:quotas:check` (hourly) fires `QuotaThresholdReached` once
+  per month at 80 % and 100 % (`bliptrace.quotas.warn_at_percent`) for the host app to e-mail
+  owners.
+- Custom grouping rules: `grouping_rules` table, `GroupingRule` model, `GroupingMatch`
+  (exception type, message, file path, tag) and `GroupingAction` (group, split, ignore) enums.
+  Actions `SaveGroupingRule`, `ReorderGroupingRules` (incl. `move()`), `PreviewGroupingRule`
+  (matches over the last 7 days' occurrences). `SafeRegex` accepts only RE2-compatible,
+  linear-time syntax (no backreferences, lookaround, atomic/possessive, recursion; repeats ≤ 1000;
+  255 chars). `GroupingRuleMatcher` is mirrored by the Go ingest API; `RecordOccurrence` applies
+  the rules and now returns `null` for an ignored occurrence.
 - Alert channels `discord` (incoming webhook, mentions disabled), `teams` (Workflows webhook,
   Adaptive Card) and `pagerduty` (Events API v2, one dedup key per issue so repeat alerts update
   the same incident; fatal → critical, error → error, warning → warning, else info).

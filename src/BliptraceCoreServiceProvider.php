@@ -10,6 +10,7 @@ use Bliptrace\Core\Apm\EloquentApmStore;
 use Bliptrace\Core\Billing\ManualBillingProvider;
 use Bliptrace\Core\Billing\StripeBillingProvider;
 use Bliptrace\Core\Console\CheckHeartbeatsCommand;
+use Bliptrace\Core\Console\CheckQuotasCommand;
 use Bliptrace\Core\Console\MaintainOccurrencesCommand;
 use Bliptrace\Core\Console\RunUptimeChecksCommand;
 use Bliptrace\Core\Console\WakeSnoozedIssuesCommand;
@@ -39,6 +40,8 @@ use Bliptrace\Core\Fingerprinting\Normalizers\PhpNormalizer;
 use Bliptrace\Core\Fingerprinting\Normalizers\PythonNormalizer;
 use Bliptrace\Core\Isolation\DefaultTenantConnectionResolver;
 use Bliptrace\Core\Metrics\EloquentMetricStore;
+use Bliptrace\Core\Models\Account;
+use Bliptrace\Core\Models\Entitlement;
 use Bliptrace\Core\Models\Project;
 use Bliptrace\Core\Notifications\ChannelNotifier;
 use Bliptrace\Core\Notifications\Channels\DiscordChannel;
@@ -49,6 +52,7 @@ use Bliptrace\Core\Notifications\Channels\TeamsChannel;
 use Bliptrace\Core\Notifications\Channels\TelegramChannel;
 use Bliptrace\Core\Notifications\Channels\WebhookChannel;
 use Bliptrace\Core\Observers\ProjectObserver;
+use Bliptrace\Core\Observers\QuotaSyncObserver;
 use Bliptrace\Core\Privacy\PiiProtectionScrubber;
 use Bliptrace\Core\Reporting\FilesystemReportGenerator;
 use Bliptrace\Core\Rum\EloquentRumStore;
@@ -74,6 +78,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             ->hasCommand(WakeSnoozedIssuesCommand::class)
             ->hasCommand(CheckHeartbeatsCommand::class)
             ->hasCommand(RunUptimeChecksCommand::class)
+            ->hasCommand(CheckQuotasCommand::class)
             ->discoversMigrations();
     }
 
@@ -114,6 +119,8 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
     public function packageBooted(): void
     {
         Project::observe(ProjectObserver::class);
+        Account::observe(QuotaSyncObserver::class);
+        Entitlement::observe(QuotaSyncObserver::class);
 
         // Occurrence partitions + retention, daily, wherever the host app runs its scheduler.
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
@@ -124,6 +131,8 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             $schedule->command('bliptrace:heartbeats:check')->everyMinute()->withoutOverlapping();
             // HTTP uptime checks that are due; a slow sweep never overlaps the next.
             $schedule->command('bliptrace:uptime:check')->everyMinute()->withoutOverlapping();
+            // Effective quotas for the ingest API + 80 % / 100 % warnings to owners.
+            $schedule->command('bliptrace:quotas:check')->hourly()->withoutOverlapping();
         });
 
         // Ensure migrations load for consumers and tests (not just publishable).
