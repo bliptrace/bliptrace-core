@@ -60,6 +60,9 @@ return [
                 'custom_api' => env('STRIPE_PRICE_CUSTOM_API'),
                 'custom_mcp' => env('STRIPE_PRICE_CUSTOM_MCP'),
                 'seats' => env('STRIPE_PRICE_SEAT'),
+                // Traffic monitoring add-on, per application (ADR-003): recurring USD Prices.
+                'traffic_month' => env('STRIPE_PRICE_TRAFFIC_MONTH'),
+                'traffic_year' => env('STRIPE_PRICE_TRAFFIC_YEAR'),
             ],
         ],
         // Where Stripe returns the customer after checkout. `{CHECKOUT_SESSION_ID}`

@@ -5,6 +5,10 @@ All notable changes to `bliptrace/core` will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Traffic monitoring add-on billing (ADR-003): a monthly or yearly Stripe subscription per ingest
+  key (`BillingProvider::trafficCheckoutUrl()`, `STRIPE_PRICE_TRAFFIC_MONTH`,
+  `STRIPE_PRICE_TRAFFIC_YEAR`), stored in `traffic_subscriptions`. `IngestKey::monitorsTraffic()`
+  answers whether it is on. Custom `BillingProvider` drivers must add the new method.
 - Linear two-way issue sync (`TrackerProvider::Linear`, `LinearIssueTracker`): GraphQL API with a
   personal API key, settings `team_key`. Tickets are stored by identifier (ENG-123); close moves the
   issue to the team's first `completed` workflow state, reopen to its first `unstarted` (else

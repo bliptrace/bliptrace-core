@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Bliptrace\Core\Contracts;
 
+use Bliptrace\Core\Models\IngestKey;
+
 /**
  * Pluggable billing backend (spec §12–13). Entitlement is a one-time, permanent
  * unlock — so this returns a checkout URL to purchase a capability, or null when
@@ -20,4 +22,12 @@ interface BillingProvider
      * @param  'custom_api'|'custom_mcp'|'seats'  $capability
      */
     public function checkoutUrl(int $accountId, string $capability, int $quantity = 1): ?string;
+
+    /**
+     * Checkout URL for the traffic monitoring add-on on one application (ADR-003),
+     * or null when it is not for sale online, or the key is revoked or already monitored.
+     *
+     * @param  'month'|'year'  $interval
+     */
+    public function trafficCheckoutUrl(IngestKey $key, string $interval): ?string;
 }
