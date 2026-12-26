@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bliptrace\Core\Billing;
 
 use Bliptrace\Core\Contracts\BillingProvider;
+use Bliptrace\Core\Models\IngestKey;
 
 /**
  * Default billing driver: no automated checkout. Capabilities are unlocked
@@ -14,6 +15,11 @@ use Bliptrace\Core\Contracts\BillingProvider;
 class ManualBillingProvider implements BillingProvider
 {
     public function checkoutUrl(int $accountId, string $capability, int $quantity = 1): ?string
+    {
+        return null;
+    }
+
+    public function trafficCheckoutUrl(IngestKey $key, string $interval): ?string
     {
         return null;
     }

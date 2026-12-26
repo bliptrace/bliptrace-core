@@ -8,6 +8,9 @@ use Bliptrace\Core\Actions\GrantCapability;
 use Bliptrace\Core\Actions\RevokeSeats;
 use Bliptrace\Core\Contracts\BillingProvider;
 use Bliptrace\Core\Models\BillingEvent;
+use Bliptrace\Core\Models\IngestKey;
+use Bliptrace\Core\Models\TrafficSubscription;
+use Illuminate\Support\Facades\DB;
 use Stripe\Checkout\Session;
 use Stripe\Event;
 use Stripe\Exception\SignatureVerificationException;
@@ -21,6 +24,7 @@ use Stripe\Webhook;
  * (`mode=payment`); seats are a recurring Stripe subscription (`mode=subscription`,
  * no Cashier). Currency and tax follow the Stripe Price + Checkout session. A paid,
  * verified checkout grants the capability; a deleted seat subscription revokes it.
+ * Traffic monitoring (ADR-003) is one monthly or yearly subscription per ingest key.
  */
 class StripeBillingProvider implements BillingProvider
 {
@@ -108,6 +112,47 @@ class StripeBillingProvider implements BillingProvider
         return $params;
     }
 
+    public function trafficCheckoutUrl(IngestKey $key, string $interval): ?string
+    {
+        $price = $this->prices["traffic_{$interval}"] ?? null;
+
+        if (! is_string($price) || $price === '' || ! $key->isActive() || $key->monitorsTraffic()) {
+            return null;
+        }
+
+        return $this->stripe->checkout->sessions->create($this->trafficSessionParams($key, $interval, $price))->url;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function trafficSessionParams(IngestKey $key, string $interval, string $price): array
+    {
+        $accountId = (string) $key->project->account_id;
+        $metadata = [
+            'account_id' => $accountId,
+            'capability' => 'traffic',
+            'ingest_key' => $key->uuid,
+            'interval' => $interval,
+        ];
+
+        $params = [
+            'mode' => 'subscription',
+            'line_items' => [['price' => $price, 'quantity' => 1]],
+            'success_url' => (string) ($this->successUrl ?: ''),
+            'cancel_url' => (string) ($this->cancelUrl ?: ''),
+            'client_reference_id' => $accountId,
+            'metadata' => $metadata,
+            'subscription_data' => ['metadata' => $metadata],
+        ];
+
+        if ($this->taxEnabled) {
+            $params['automatic_tax'] = ['enabled' => true];
+        }
+
+        return $params;
+    }
+
     /**
      * Verify a Stripe webhook signature and, for a paid checkout, grant the
      * capability exactly once. Returns true when a grant was applied.
@@ -120,7 +165,9 @@ class StripeBillingProvider implements BillingProvider
         $event = Webhook::constructEvent($payload, $signature, (string) $this->webhookSecret);
 
         if ($event->type === 'customer.subscription.deleted') {
-            return $this->revokeSeatsFor($event);
+            return ($event->data->object->metadata->capability ?? null) === 'traffic'
+                ? $this->endTraffic($event)
+                : $this->revokeSeatsFor($event);
         }
 
         if ($event->type !== 'checkout.session.completed') {
@@ -132,6 +179,10 @@ class StripeBillingProvider implements BillingProvider
 
         if (($session->payment_status ?? null) !== 'paid') {
             return false;
+        }
+
+        if (($session->metadata->capability ?? null) === 'traffic') {
+            return $this->startTraffic($event, $session);
         }
 
         $accountId = (int) ($session->metadata->account_id ?? 0);
@@ -164,6 +215,60 @@ class StripeBillingProvider implements BillingProvider
         $ledger->forceFill(['processed_at' => now()])->save();
 
         return true;
+    }
+
+    /**
+     * A paid traffic checkout: start monitoring that application exactly once. The key
+     * may have been deleted since; the row is still kept, so the payment is traceable.
+     */
+    private function startTraffic(Event $event, Session $session): bool
+    {
+        $accountId = (int) ($session->metadata->account_id ?? 0);
+        $subscriptionId = $session->subscription;
+
+        if ($accountId <= 0 || ! is_string($subscriptionId)) {
+            return false;
+        }
+
+        // One transaction: if saving fails, Stripe's retry must find nothing recorded.
+        return DB::transaction(function () use ($event, $session, $accountId, $subscriptionId): bool {
+            $ledger = BillingEvent::firstOrCreate(
+                ['provider' => 'stripe', 'event_id' => $event->id],
+                [
+                    'account_id' => $accountId,
+                    'capability' => 'traffic',
+                    'quantity' => 1,
+                    'amount' => $session->amount_total,
+                    'currency' => $session->currency ? strtoupper((string) $session->currency) : null,
+                    'processed_at' => now(),
+                ],
+            );
+
+            if (! $ledger->wasRecentlyCreated) {
+                return false;
+            }
+
+            TrafficSubscription::create([
+                'account_id' => $accountId,
+                'ingest_key_id' => IngestKey::where('uuid', (string) ($session->metadata->ingest_key ?? ''))
+                    ->whereRelation('project', 'account_id', $accountId)
+                    ->value('id'),
+                'interval' => $session->metadata->interval ?? null,
+                'stripe_subscription_id' => $subscriptionId,
+            ]);
+
+            return true;
+        });
+    }
+
+    /** The subscription ended (cancelled, or unpaid after Stripe's retries). Safe to replay. */
+    private function endTraffic(Event $event): bool
+    {
+        return TrafficSubscription::active()
+            ->where('stripe_subscription_id', $event->data->object->id)
+            ->get()
+            ->each(fn (TrafficSubscription $subscription) => $subscription->update(['ended_at' => now()]))
+            ->isNotEmpty();
     }
 
     /**
