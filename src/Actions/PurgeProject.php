@@ -34,6 +34,8 @@ class PurgeProject
     {
         $projectId = $project->getKey();
 
+        app(CancelTraffic::class)(...$project->ingestKeys()->pluck('id'));
+
         foreach ([...self::TABLES, ...$extraTables] as $table => $key) {
             // Select keys then delete by (project_id, key): a LIMIT-ed DELETE
             // compiles to a ctid subquery on Postgres, which is not unique

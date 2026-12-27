@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bliptrace\Core\Contracts;
 
 use Bliptrace\Core\Models\IngestKey;
+use Carbon\CarbonImmutable;
 
 /**
  * Pluggable billing backend (spec §12–13). Entitlement is a one-time, permanent
@@ -30,4 +31,7 @@ interface BillingProvider
      * @param  'month'|'year'  $interval
      */
     public function trafficCheckoutUrl(IngestKey $key, string $interval): ?string;
+
+    /** Stop a subscription renewing. Returns when the time already paid for ends. */
+    public function cancelSubscription(string $subscriptionId): CarbonImmutable;
 }

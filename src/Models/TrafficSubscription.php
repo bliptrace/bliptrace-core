@@ -21,6 +21,8 @@ use OwenIt\Auditing\Contracts\Auditable;
  * @property int|null $ingest_key_id
  * @property string|null $interval
  * @property string|null $stripe_subscription_id
+ * @property Carbon|null $paused_at
+ * @property Carbon|null $cancels_at
  * @property Carbon|null $ended_at
  */
 class TrafficSubscription extends Model implements Auditable
@@ -32,7 +34,7 @@ class TrafficSubscription extends Model implements Auditable
 
     protected function casts(): array
     {
-        return ['ended_at' => 'datetime'];
+        return ['paused_at' => 'datetime', 'cancels_at' => 'datetime', 'ended_at' => 'datetime'];
     }
 
     public function account(): BelongsTo

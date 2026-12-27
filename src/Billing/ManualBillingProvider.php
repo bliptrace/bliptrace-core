@@ -6,6 +6,8 @@ namespace Bliptrace\Core\Billing;
 
 use Bliptrace\Core\Contracts\BillingProvider;
 use Bliptrace\Core\Models\IngestKey;
+use Carbon\CarbonImmutable;
+use LogicException;
 
 /**
  * Default billing driver: no automated checkout. Capabilities are unlocked
@@ -22,5 +24,11 @@ class ManualBillingProvider implements BillingProvider
     public function trafficCheckoutUrl(IngestKey $key, string $interval): ?string
     {
         return null;
+    }
+
+    public function cancelSubscription(string $subscriptionId): CarbonImmutable
+    {
+        // Never pretend: the customer would keep paying.
+        throw new LogicException("Subscription {$subscriptionId} must be cancelled in the billing provider that sold it.");
     }
 }

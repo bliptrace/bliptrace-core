@@ -22,6 +22,8 @@ return new class extends Migration
             $table->foreignId('ingest_key_id')->nullable()->constrained()->nullOnDelete();
             $table->string('interval')->nullable(); // month | year; null = admin grant
             $table->string('stripe_subscription_id')->nullable()->unique(); // null = admin grant
+            $table->timestamp('paused_at')->nullable(); // off switch: ingest stops storing within a minute
+            $table->timestamp('cancels_at')->nullable(); // cancelled in Stripe; runs until this date
             $table->timestamp('ended_at')->nullable();
             $table->timestamps();
             $table->index(['ingest_key_id', 'ended_at']);

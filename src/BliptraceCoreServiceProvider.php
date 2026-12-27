@@ -14,6 +14,7 @@ use Bliptrace\Core\Console\CheckHeartbeatsCommand;
 use Bliptrace\Core\Console\CheckQuotasCommand;
 use Bliptrace\Core\Console\MaintainLogsCommand;
 use Bliptrace\Core\Console\MaintainOccurrencesCommand;
+use Bliptrace\Core\Console\PurgeTrafficCommand;
 use Bliptrace\Core\Console\RunUptimeChecksCommand;
 use Bliptrace\Core\Console\WakeSnoozedIssuesCommand;
 use Bliptrace\Core\Contracts\ApmStore;
@@ -85,6 +86,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             ->hasConfigFile()
             ->hasCommand(MaintainOccurrencesCommand::class)
             ->hasCommand(MaintainLogsCommand::class)
+            ->hasCommand(PurgeTrafficCommand::class)
             ->hasCommand(WakeSnoozedIssuesCommand::class)
             ->hasCommand(CheckHeartbeatsCommand::class)
             ->hasCommand(RunUptimeChecksCommand::class)
@@ -148,6 +150,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('bliptrace:occurrences:maintain')->daily()->withoutOverlapping();
             $schedule->command('bliptrace:logs:maintain')->daily()->withoutOverlapping();
+            $schedule->command('bliptrace:traffic:purge')->daily()->withoutOverlapping();
             // Snoozed issues reopen within a minute of their time or threshold.
             $schedule->command('bliptrace:issues:wake')->everyMinute()->withoutOverlapping();
             // Missed cron jobs go down (and alert) within a minute of their grace ending.

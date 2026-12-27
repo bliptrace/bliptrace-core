@@ -33,6 +33,7 @@ class PostgresOccurrenceStore implements OccurrenceCounter, OccurrenceStore, Occ
         $this->table()->insertOrIgnore([
             'event_id' => (string) ($occurrence['event_id'] ?? '') ?: (string) Str::uuid(),
             'project_id' => (int) ($occurrence['project_id'] ?? 0),
+            'ingest_key_id' => $occurrence['ingest_key_id'] ?? null,
             'issue_uuid' => (string) ($occurrence['issue_uuid'] ?? ''),
             'fingerprint' => (string) ($occurrence['fingerprint'] ?? ''),
             'level' => (string) ($occurrence['level'] ?? 'error'),

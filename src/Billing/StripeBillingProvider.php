@@ -10,6 +10,7 @@ use Bliptrace\Core\Contracts\BillingProvider;
 use Bliptrace\Core\Models\BillingEvent;
 use Bliptrace\Core\Models\IngestKey;
 use Bliptrace\Core\Models\TrafficSubscription;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Stripe\Checkout\Session;
 use Stripe\Event;
@@ -151,6 +152,13 @@ class StripeBillingProvider implements BillingProvider
         }
 
         return $params;
+    }
+
+    public function cancelSubscription(string $subscriptionId): CarbonImmutable
+    {
+        $subscription = $this->stripe->subscriptions->update($subscriptionId, ['cancel_at_period_end' => true]);
+
+        return CarbonImmutable::createFromTimestampUTC((int) $subscription->cancel_at);
     }
 
     /**
