@@ -5,6 +5,18 @@ All notable changes to `bliptrace/core` will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Traffic monitoring add-on billing (ADR-003): a monthly or yearly Stripe subscription per ingest
+  key (`BillingProvider::trafficCheckoutUrl()`, `STRIPE_PRICE_TRAFFIC_MONTH`,
+  `STRIPE_PRICE_TRAFFIC_YEAR`), stored in `traffic_subscriptions`. `IngestKey::monitorsTraffic()`
+  answers whether it is on. Custom `BillingProvider` drivers must add the new method.
+- Traffic storage and reads: `traffic_series` and `traffic_points` (one-minute totals), hourly and
+  daily totals, compression and retention run by TimescaleDB Community when it is installed; plain
+  PostgreSQL and sqlite get views instead and no automatic retention. Read with `TrafficTotals`.
+- `CancelTraffic` (end of the paid period), `MoveTraffic` (to another key of the project) and
+  `bliptrace:traffic:purge` (daily; deletes totals 30 days after an add-on ends). `ArchiveProject`
+  and `PurgeProject` cancel the project's add-ons first and stop if Stripe refuses.
+  `BillingProvider::cancelSubscription()` is new: custom drivers must add it.
+- `occurrences.ingest_key_id`: which application sent an event. Null for events before this version.
 - Linear two-way issue sync (`TrackerProvider::Linear`, `LinearIssueTracker`): GraphQL API with a
   personal API key, settings `team_key`. Tickets are stored by identifier (ENG-123); close moves the
   issue to the team's first `completed` workflow state, reopen to its first `unstarted` (else
