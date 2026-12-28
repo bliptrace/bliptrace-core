@@ -20,6 +20,7 @@ class WebhookChannel implements NotificationChannel
             'event' => $payload['event'] ?? 'alert',
             'issue' => $payload['issue'] ?? [],
             'monitor' => $payload['monitor'] ?? null,
+            ...array_intersect_key($payload, ['count' => 1, 'devices' => 1]),
             'message' => $payload['message'] ?? '',
         ], fn ($value) => $value !== null));
     }
