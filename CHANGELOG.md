@@ -5,6 +5,10 @@ All notable changes to `bliptrace/core` will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Device monitoring (ADR-004): `devices` table (latest state per device, written by bliptrace-api),
+  `DeviceStatus`, and `bliptrace:devices:check` (every minute), which moves devices between online,
+  app stopped, not reporting and unknown, and sends one alert per project for all devices that
+  changed together. Devices behind a silent gateway become unknown without an alert.
 - Traffic monitoring add-on billing (ADR-003): a monthly or yearly Stripe subscription per ingest
   key (`BillingProvider::trafficCheckoutUrl()`, `STRIPE_PRICE_TRAFFIC_MONTH`,
   `STRIPE_PRICE_TRAFFIC_YEAR`), stored in `traffic_subscriptions`. `IngestKey::monitorsTraffic()`

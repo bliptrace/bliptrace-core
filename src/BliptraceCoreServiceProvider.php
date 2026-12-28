@@ -10,6 +10,7 @@ use Bliptrace\Core\Alerting\AlertDispatcher;
 use Bliptrace\Core\Apm\EloquentApmStore;
 use Bliptrace\Core\Billing\ManualBillingProvider;
 use Bliptrace\Core\Billing\StripeBillingProvider;
+use Bliptrace\Core\Console\CheckDevicesCommand;
 use Bliptrace\Core\Console\CheckHeartbeatsCommand;
 use Bliptrace\Core\Console\CheckQuotasCommand;
 use Bliptrace\Core\Console\MaintainLogsCommand;
@@ -89,6 +90,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             ->hasCommand(PurgeTrafficCommand::class)
             ->hasCommand(WakeSnoozedIssuesCommand::class)
             ->hasCommand(CheckHeartbeatsCommand::class)
+            ->hasCommand(CheckDevicesCommand::class)
             ->hasCommand(RunUptimeChecksCommand::class)
             ->hasCommand(CheckQuotasCommand::class)
             ->discoversMigrations();
@@ -155,6 +157,7 @@ class BliptraceCoreServiceProvider extends PackageServiceProvider
             $schedule->command('bliptrace:issues:wake')->everyMinute()->withoutOverlapping();
             // Missed cron jobs go down (and alert) within a minute of their grace ending.
             $schedule->command('bliptrace:heartbeats:check')->everyMinute()->withoutOverlapping();
+            $schedule->command('bliptrace:devices:check')->everyMinute()->withoutOverlapping();
             // HTTP uptime checks that are due; a slow sweep never overlaps the next.
             $schedule->command('bliptrace:uptime:check')->everyMinute()->withoutOverlapping();
             // Effective quotas for the ingest API + 80 % / 100 % warnings to owners.
